@@ -1,0 +1,646 @@
+/* =========================================================
+   1) DEĞİŞKENLER
+   Tüm renk ve ölçüler burada. Rengi değiştirmek için sadece
+   bu bölümü düzenlemen yeterli.
+   ========================================================= */
+:root {
+  color-scheme: light;
+  --zemin: #ffffff;        /* beyaz sayfa */
+  --zemin-2: #f3f5f8;
+  --kart: #f7f9fc;         /* kartlar beyaza yakın, çok hafif mavimsi */
+  --yazi: #16233a;         /* lacivertimsi koyu yazı */
+  --soluk: #56627a;
+  --cizgi: #dde3ec;
+  --ana: #1f3a5f;          /* lacivert: menü, alt bilgi, bağlantılar */
+  --ana-koyu: #142a47;
+  --ana-acik: #e8eef6;
+  --vurgu: #e8772e;        /* turuncu: buton, çizgi, nokta gibi vurgular */
+  --vurgu-koyu: #c95f17;
+  --vurgu-yazi: #b4530f;   /* küçük turuncu yazılar için koyu ton (okunabilirlik) */
+  --ust: #1f3a5f;          /* üst menü ve alt bilgi zemini */
+  --ust-yazi: #ffffff;
+  --uyari: #8a5a12;
+  --uyari-zemin: #f7efdc;
+
+  --kose: 6px;             /* az yuvarlak köşe: daha sade görünür */
+  --genislik: 1040px;
+  --gecis: 150ms ease;
+
+  /* Başlıklar tırnaklı (serif), metin tırnaksız yazı tipi.
+     Neden: Kitap ve dergi gibi daha "elle hazırlanmış" bir his verir. */
+  --baslik-font: Georgia, "Times New Roman", serif;
+  --metin-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* KOYU TEMA
+   Sağ üstteki düğmeyle açılır. JS, <html> etiketine
+   data-tema="koyu" ekler; bu kural da sadece değişkenleri
+   değiştirir. Neden değişken: CSS'in geri kalanına hiç
+   dokunmadan bütün site renk değiştirir. */
+:root[data-tema="koyu"] {
+  color-scheme: dark;   /* ses oynatıcı ve kaydırma çubuğu da koyu olsun */
+  --zemin: #0f1726;
+  --zemin-2: #17213a;
+  --kart: #152036;
+  --yazi: #e8edf5;
+  --soluk: #a3afc4;
+  --cizgi: #263453;
+  --ana: #9dbbe6;
+  --ana-koyu: #c3d6f2;
+  --ana-acik: #1c2a46;
+  --vurgu: #f08a3c;
+  --vurgu-koyu: #f5a263;
+  --vurgu-yazi: #f5a263;
+  --ust: #0a1120;
+  --ust-yazi: #ffffff;
+  --uyari: #e0b35c;
+  --uyari-zemin: #2a2416;
+}
+
+/* =========================================================
+   2) TEMEL
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--metin-font);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--yazi);
+  background: var(--zemin);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--ana);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--ana-koyu);
+}
+
+h1, h2, h3 {
+  font-family: var(--baslik-font);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 .5em;
+}
+
+/* Klavyeyle gezinenler için belirgin odak çerçevesi (erişilebilirlik) */
+:focus-visible {
+  outline: 2px solid var(--ana);
+  outline-offset: 3px;
+}
+
+.kapsayici {
+  width: min(100% - 40px, var(--genislik));
+  margin-inline: auto;
+}
+
+/* =========================================================
+   3) ÜST MENÜ
+   ========================================================= */
+.ust-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ust);
+  border-bottom: 3px solid var(--vurgu);   /* menünün altında ince turuncu şerit */
+}
+
+.ust-bar .kapsayici {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-family: var(--baslik-font);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ust-yazi);
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  display: block;
+  color: rgba(255, 255, 255, .75);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.menu a:hover {
+  color: var(--ust-yazi);
+}
+
+/* Aktif sayfa: turuncu alt çizgi. Hap şeklinde arka plan yerine
+   basit bir çizgi daha sade görünür. */
+.menu a.aktif {
+  color: var(--ust-yazi);
+  border-bottom-color: var(--vurgu);
+}
+
+/* Menü, tema düğmesi ve ☰ düğmesi sağda yan yana */
+.sag {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Açık / koyu tema düğmesi */
+.tema-buton {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ust-yazi);
+  cursor: pointer;
+  transition: border-color var(--gecis), color var(--gecis);
+}
+
+.tema-buton:hover {
+  border-color: var(--vurgu);
+  color: var(--vurgu);
+}
+
+.tema-buton svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Ay: içi dolu. Güneş: daire dolu, ışınlar çizgi. */
+.tema-buton .ay {
+  fill: currentColor;   /* rengi düğmenin yazı renginden alır */
+}
+
+.tema-buton .gunes {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Açık modda ay görünür, güneş gizli */
+.tema-buton .gunes {
+  display: none;
+}
+
+/* Koyu modda tersi */
+:root[data-tema="koyu"] .tema-buton .ay {
+  display: none;
+}
+
+:root[data-tema="koyu"] .tema-buton .gunes {
+  display: block;
+}
+
+.menu-buton {
+  display: none;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: var(--kose);
+  background: transparent;
+  color: var(--ust-yazi);
+  font-size: 1.1rem;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+/* =========================================================
+   4) GİRİŞ ALANI
+   Sola hizalı, süssüz. Ortalanmış dev başlık + parlak
+   arka plan, hazır şablon hissi veriyordu.
+   ========================================================= */
+.hero {
+  padding: 80px 0 56px;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.hero.kucuk {
+  padding: 56px 0 40px;
+}
+
+.ust-yazi {
+  display: block;
+  font-size: .9rem;
+  color: var(--vurgu-yazi);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  max-width: 720px;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--soluk);
+  max-width: 600px;
+  margin: 0;
+}
+
+.buton-grubu {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.buton {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: var(--kose);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--ana);
+  transition: background var(--gecis), color var(--gecis);
+}
+
+/* Ana buton turuncu: sayfadaki en dikkat çekici öğe olsun */
+.buton.birincil {
+  background: var(--vurgu);
+  border-color: var(--vurgu);
+  color: #ffffff;
+}
+
+.buton.birincil:hover {
+  background: var(--vurgu-koyu);
+  border-color: var(--vurgu-koyu);
+  color: #ffffff;
+}
+
+.buton.ikincil {
+  background: transparent;
+  color: var(--ana);
+}
+
+.buton.ikincil:hover {
+  background: var(--ana-acik);
+}
+
+/* =========================================================
+   5) BÖLÜMLER
+   ========================================================= */
+section {
+  padding: 56px 0;
+}
+
+/* Bölümler arasında ince ayırıcı çizgi */
+section + section {
+  border-top: 1px solid var(--cizgi);
+}
+
+.bolum-basligi {
+  max-width: 640px;
+  margin-bottom: 28px;
+}
+
+.bolum-basligi h2 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+}
+
+.bolum-basligi p {
+  color: var(--soluk);
+  margin: 0;
+}
+
+/* =========================================================
+   6) KARTLAR VE IZGARA
+   ========================================================= */
+.izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.kart {
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  padding: 24px;
+}
+
+/* Kartın üstünde renkli ince çizgi: simge kutusu yerine
+   daha sade bir vurgu. */
+.kart.vurgulu {
+  border-top: 3px solid var(--vurgu);
+}
+
+.kart h3 {
+  font-size: 1.2rem;
+}
+
+.kart p {
+  color: var(--soluk);
+  margin: 0;
+}
+
+/* Henüz doldurulmamış içerik. Yayından önce hiç kalmamalı. */
+.yer-tutucu {
+  border-style: dashed;
+  background: transparent;
+  text-align: center;
+  color: var(--soluk);
+}
+
+/* =========================================================
+   7) SÜREÇ ÇİZELGESİ
+   ========================================================= */
+.cizelge {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--cizgi);
+}
+
+.cizelge li {
+  position: relative;
+  padding: 0 0 24px 24px;
+}
+
+.cizelge li:last-child {
+  padding-bottom: 0;
+}
+
+/* Her adımın noktası */
+.cizelge li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--vurgu);
+}
+
+.cizelge .tarih {
+  font-size: .9rem;
+  color: var(--soluk);
+}
+
+.cizelge h3 {
+  font-size: 1.1rem;
+  margin: 0 0 4px;
+}
+
+.cizelge p {
+  margin: 0;
+  color: var(--soluk);
+}
+
+/* =========================================================
+   8) SES KARTI
+   ========================================================= */
+.ses-listesi {
+  display: grid;
+  gap: 20px;
+}
+
+.ses-karti h3 {
+  margin-bottom: 2px;
+}
+
+/* "Bölüm 1 · 12 dk" gibi bilgi satırı */
+.ses-bilgi {
+  font-size: .9rem;
+  color: var(--soluk);
+  margin: 0 0 12px !important;
+}
+
+.ses-karti audio {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.ses-karti h4 {
+  font-size: 1rem;
+  margin: 18px 0 6px;
+}
+
+/* "Hazırlanıyor" / "Yayında" etiketi */
+.durum {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--vurgu-yazi);
+  border: 1px solid currentColor;
+  border-radius: var(--kose);
+  padding: 0 8px;
+  margin-right: 8px;
+}
+
+/* Konuşma soruları */
+.sorular {
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--soluk);
+}
+
+.sorular li {
+  margin-bottom: 4px;
+}
+
+/* Bölüm ve öykü metni: uzun yazı rahat okunsun diye
+   satır uzunluğu sınırlı (çok uzun satır gözü yorar). */
+.metin {
+  max-width: 68ch;
+}
+
+.metin p {
+  color: var(--yazi);
+  margin: 0 0 12px !important;
+}
+
+/* Podcast sayfasının üstündeki bölüm bağlantıları */
+.icindekiler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 20px;
+}
+
+.icindekiler a {
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid var(--vurgu);
+}
+
+/* Bağlantıya tıklayınca bölüm yapışkan menünün altında kalmasın */
+[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Transkript aç/kapa: <details> sayesinde JS gerekmez */
+details {
+  margin-top: 12px;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--ana);
+  font-weight: 600;
+}
+
+details p {
+  margin-top: 10px !important;
+}
+
+/* =========================================================
+   9) BELGE LİSTESİ
+   ========================================================= */
+.belge-listesi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.belge-listesi li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.belge-listesi li:first-child {
+  padding-top: 0;
+}
+
+.belge-listesi li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.belge-bilgi span {
+  font-size: .9rem;
+  color: var(--soluk);
+}
+
+.tur {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--ana);
+  margin-right: 6px;
+}
+
+/* =========================================================
+   10) BİLGİ KUTUSU (etik notu)
+   ========================================================= */
+.bilgi-kutusu {
+  padding: 14px 18px;
+  border-left: 4px solid var(--uyari);
+  background: var(--uyari-zemin);
+  font-size: .95rem;
+  margin-bottom: 24px;
+}
+
+.bilgi-kutusu p {
+  margin: 0;
+}
+
+/* Kaynakça */
+.kaynakca {
+  margin: 0;
+  padding-left: 1.4em;
+  color: var(--soluk);
+}
+
+.kaynakca li {
+  margin-bottom: 8px;
+}
+
+/* =========================================================
+   11) ALT BİLGİ
+   ========================================================= */
+footer {
+  background: var(--ust);
+  padding: 28px 0;
+  color: rgba(255, 255, 255, .75);
+  font-size: .9rem;
+}
+
+footer .kapsayici {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* =========================================================
+   12) MOBİL (760px ve altı)
+   ========================================================= */
+@media (max-width: 760px) {
+  .menu-buton {
+    display: block;
+  }
+
+  .sag {
+    gap: 10px;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px 16px;
+    background: var(--ust);
+    border-bottom: 3px solid var(--vurgu);
+  }
+
+  .menu.acik {
+    display: flex;
+  }
+
+  .menu a {
+    padding: 10px 0;
+  }
+
+  .hero {
+    padding: 48px 0 36px;
+  }
+
+  section {
+    padding: 40px 0;
+  }
+
+  .belge-listesi li {
+    flex-wrap: wrap;
+  }
+}

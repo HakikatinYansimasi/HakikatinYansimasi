@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proje Adı</title>
+  <meta name="description" content="Lise araştırma projemizin tanıtım sitesi: özet, süreç, podcast ve kayıtlar.">
+  <!-- Arama motorları yarışma bitene kadar siteyi listelemesin.
+       Yarışma bittikten sonra bu satırı silebilirsin. -->
+  <meta name="robots" content="noindex">
+  <!-- TEMA: Sayfa çizilmeden önce uygulanır.
+       Neden burada: Koyu temayı seçen biri, her sayfa açılışında
+       bir an beyaz ekran (yanıp sönme) görmesin.
+       Daha önce seçim yapılmadıysa cihazın temasına uyulur. -->
+  <script>
+    const kayitliTema = localStorage.getItem("tema");
+    if (kayitliTema === "koyu" ||
+        (!kayitliTema && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.dataset.tema = "koyu";
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ANONİMLİK NOTU: Bu sitede öğrenci, danışman, okul adı ve
+       şehir bilgisi bilerek yer almıyor. -->
+
+  <header class="ust-bar">
+    <div class="kapsayici">
+      <a href="index.html" class="logo">Proje Adı</a>
+      <div class="sag">
+        <nav aria-label="Ana menü">
+          <ul class="menu">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="index.html#ozet">Özet</a></li>
+            <li><a href="podcast.html">Podcast</a></li>
+            <li><a href="kayitlar.html">Kayıtlar</a></li>
+          </ul>
+        </nav>
+        <!-- Tema düğmesi: iki simge de burada, CSS hangisinin
+             görüneceğine karar verir. Açık modda ay (koyuya geç),
+             koyu modda güneş (açığa geç) görünür.
+             Neden emoji değil SVG: Emoji her cihazda farklı çizilir,
+             SVG her yerde aynı görünür ve rengi CSS'ten değişir. -->
+        <button class="tema-buton" type="button" aria-label="Koyu moda geç">
+          <svg class="ay" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="gunes" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>
+          </svg>
+        </button>
+        <button class="menu-buton" type="button" aria-label="Menü" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- GİRİŞ -->
+    <div class="hero">
+      <div class="kapsayici">
+        <span class="ust-yazi">Lise araştırma projesi, 2027</span>
+        <h1>Projenin başlığı buraya</h1>
+        <p>Projenin hangi soruya cevap aradığını tek cümleyle anlatan kısa bir açıklama.</p>
+        <div class="buton-grubu">
+          <a href="#ozet" class="buton birincil">Projeyi incele</a>
+          <a href="podcast.html" class="buton ikincil">Podcast'i dinle</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJE ÖZETİ
+         Başlıklar, proje raporundaki ana bölümlerle aynı sırada.
+         Neden: Jüri raporu okuduysa sitede aynı yapıyı tanır. -->
+    <section id="ozet">
+      <div class="kapsayici">
+        <div class="bolum-basligi">
+          <h2>Proje özeti</h2>
+          <p>Raporumuzun kısa hali. Ayrıntılar proje raporunda yer alıyor.</p>
+        </div>
+
+        <div class="izgara">
+          <article class="kart vurgulu">
+            <h3>Amaç</h3>
+            <p>Projenin çözmeye çalıştığı problem ve araştırma sorusu.</p>
+          </article>
+          <article class="kart vurgulu">
+            <h3>Yöntem</h3>
+            <p>Veriyi nasıl topladığınız ve nasıl analiz ettiğiniz.</p>
+          </article>
+          <article class="kart vurgulu">
+            <h3>Bulgular</h3>
+            <p>Elde edilen sonuçlar, varsa sayılarla.</p>
+          </article>
+          <article class="kart vurgulu">
+            <h3>Sonuç ve öneriler</h3>
+            <p>Bulguların anlamı ve bundan sonra yapılabilecekler.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SÜREÇ
+         Neden: Geliştirme sürecinin adım adım görünmesi, işin
+         size ait olduğunu gösterir. -->
+    <section>
+      <div class="kapsayici">
+        <div class="bolum-basligi">
+          <h2>Proje takvimi</h2>
+          <p>Projenin hangi aşamalardan geçtiği.</p>
+        </div>
+
+        <ol class="cizelge">
+          <li>
+            <span class="tarih">Ay Yıl</span>
+            <h3>Konu seçimi ve kaynak taraması</h3>
+            <p>Kısa açıklama.</p>
+          </li>
+          <li>
+            <span class="tarih">Ay Yıl</span>
+            <h3>Veri toplama</h3>
+            <p>Kısa açıklama.</p>
+          </li>
+          <li>
+            <span class="tarih">Ay Yıl</span>
+            <h3>Analiz</h3>
+            <p>Kısa açıklama.</p>
+          </li>
+          <li>
+            <span class="tarih">Ocak 2027</span>
+            <h3>Raporlama ve başvuru</h3>
+            <p>Kısa açıklama.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- KAYNAKÇA
+         Neden: Başkasının bilgisini, görselini ya da verisini
+         kaynak göstermeden kullanmak intihaldir. -->
+    <section id="kaynakca">
+      <div class="kapsayici">
+        <div class="bolum-basligi">
+          <h2>Kaynakça</h2>
+        </div>
+
+        <ol class="kaynakca">
+          <li>Soyad, A. (Yıl). <em>Eserin adı</em>. Yayınevi.</li>
+          <li>Soyad, A. (Yıl). Makalenin adı. <em>Dergi Adı</em>, Cilt(Sayı), sayfa.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- BEYANLAR
+         Neden: Etik ve yapay zekâ beyanı açıkça yazılınca jüri
+         neyin size ait olduğunu net görür. -->
+    <section id="beyanlar">
+      <div class="kapsayici">
+        <div class="bolum-basligi">
+          <h2>Beyanlar</h2>
+        </div>
+
+        <div class="izgara">
+          <article class="kart">
+            <h3>Etik beyan</h3>
+            <p>Araştırmaya katılan herkes gönüllüdür ve yazılı izinleri alınmıştır. 18 yaşından küçük katılımcılar için veli onayı alınmıştır. Kayıtlar yalnızca izin verilen kapsamda yayımlanmaktadır.</p>
+          </article>
+          <article class="kart">
+            <h3>Yapay zekâ kullanım beyanı</h3>
+            <!-- Bu metni raporundaki beyanla aynı olacak şekilde güncelle.
+                 Neyin kimden geldiğini doğru yazmak önemli. -->
+            <p>Bu web sitesinin kod iskeleti ve podcast bölümlerinin taslak konuşma soruları bir yapay zekâ aracı (Claude) yardımıyla hazırlanmıştır. Projenin fikri, yöntemi, verileri, analizi ve podcast metinleri proje öğrencilerine aittir. Mini öyküler danışman öğretmenimiz tarafından yazılmıştır.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="kapsayici">
+      <p>© <span id="yil">2027</span> Proje Adı</p>
+      <p>TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri Yarışması kapsamında hazırlanmıştır.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

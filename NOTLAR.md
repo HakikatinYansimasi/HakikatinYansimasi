@@ -1,0 +1,44 @@
+# Geliştirme Notları
+
+Bu dosya, raporda yapay zekâ kullanımını beyan etmek ve geliştirme sürecini belgelemek için tutulur. (Bu dosya siteye dahil değildir.)
+
+## Yapay zekâ kullanım kaydı
+
+| Tarih | Araç | Ne yapıldı | Benim yaptığım |
+|---|---|---|---|
+| 1 Aralık 2026 | Claude (Anthropic) | Sitenin başlangıç iskeleti oluşturuldu: HTML sayfaları, `css/style.css`, `js/main.js`. İçerikler yer tutucu. | _(buraya yazılacak)_ |
+| 1 Aralık 2026 | Claude (Anthropic) | Ekip sayfası kaldırıldı (anonimlik için). Tasarım yenilendi: karanlık mod, kaydırınca belirme, süreç çizelgesi, kaynakça ve beyan bölümleri eklendi. | _(buraya yazılacak)_ |
+| 1 Aralık 2026 | Claude (Anthropic) | Renkler yeşil tonlara çevrildi; tasarım sadeleştirildi (geçişli renkler, cam efekti, animasyonlar, simgeler kaldırıldı; tırnaklı başlık yazı tipi). | Yeşil renk ve sade görünüm kararı benim. |
+| 1 Aralık 2026 | Claude (Anthropic) | Renkler lacivert-turuncu-beyaz yapıldı; açık/koyu mod düğmesi (ay/güneş simgeli) eklendi. | Renk ve özellik kararı benim. |
+| 1 Aralık 2026 | Claude (Anthropic) | Podcast sayfası düzenlendi: 4 bölüm (kopya, saygı, sorumluluk, empati) için başlık, kısa tanıtım ve konuşma soruları; mini öyküler bölümü. Bölüm metinleri boş bırakıldı. | Konu seçimi danışmanla birlikte bizim. Bölüm metinlerini biz yazacağız, danışman okuyacak. _(Soruları değiştirdiysen buraya yaz.)_ |
+
+## Podcast için notlar
+
+- Mini öyküleri danışman öğretmen yazıyor. Sitede "danışman öğretmenimiz tarafından yazılmıştır" diye belirtildi; raporda da beyan et.
+- Konuşmalarda isim, okul, şehir söylenmeyecek. Örnek olaylarda uydurma isim kullan.
+- Kayıtta başka öğrencilerin sesi varsa onlardan (ve velilerinden) izin al.
+
+## Yayından önce kontrol listesi
+
+### Anonimlik
+- [ ] Sitede, ses kayıtlarında ve belgelerde öğrenci, danışman, okul adı ve şehir geçmiyor
+- [ ] PDF/Word dosyalarının "Yazar" bilgisi temizlendi
+- [ ] GitHub kullanıcı adı gerçek ismi göstermiyor (site adresi `kullaniciadi.github.io` olacak)
+- [ ] Fotoğraflarda yüz, okul tabelası, forma logosu yok
+
+### Etik ve izinler
+- [ ] Sesi yayınlanan herkesten yazılı yayın izni alındı
+- [ ] 18 yaş altı katılımcılar için veli onayı alındı
+- [ ] Katılımcılar kodla anılıyor (K1, K2 …)
+
+### İçerik
+- [ ] Tüm "Proje Adı" yazıları gerçek adla değiştirildi
+- [ ] `yer-tutucu` class'ı kalan kutu yok
+- [ ] Her ses kaydının metin dökümü var
+- [ ] Sitedeki her alıntı ve görselin kaynağı Kaynakça'da var
+- [ ] Yapay zekâ beyanı güncel ve raporla aynı
+
+### Teknik
+- [ ] Ses dosyaları MP3, her biri 100 MB'tan küçük
+- [ ] Telefonda ve karanlık modda test edildi
+- [ ] Yarışma sonrası `<meta name="robots" content="noindex">` satırı kaldırılacak mı? Karar ver.
