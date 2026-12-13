@@ -1,192 +1,146 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Proje Adı</title>
-  <meta name="description" content="Lise araştırma projemizin tanıtım sitesi: özet, süreç, podcast ve kayıtlar.">
-  <!-- Arama motorları yarışma bitene kadar siteyi listelemesin.
-       Yarışma bittikten sonra bu satırı silebilirsin. -->
-  <meta name="robots" content="noindex">
-  <!-- TEMA: Sayfa çizilmeden önce uygulanır.
-       Neden burada: Koyu temayı seçen biri, her sayfa açılışında
-       bir an beyaz ekran (yanıp sönme) görmesin.
-       Daha önce seçim yapılmadıysa cihazın temasına uyulur. -->
-  <script>
-    const kayitliTema = localStorage.getItem("tema");
-    if (kayitliTema === "koyu" ||
-        (!kayitliTema && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-      document.documentElement.dataset.tema = "koyu";
-    }
-  </script>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kazanmak İçin Neyi Göze Alırsın? | Adalet Hikâyeleri</title>
+<meta name="claude:search" content="Adalet temalı bir lise araştırma projesinin tanıtım sitesi. Ziyaretçi dört haftalık hikâyenin özetlerini okur, sesli kitaplarını dinler ve metinlerini açar. Açık şeftali zemin üzerinde çiçekli alıntı görselleri, haftalara göre pembe, şeftali ve mor vurgular var. Podcast ve proje tanıtım sayfası.">
+
+<meta name="description" content="Ahlaki ikilemlerde bakış açısı alma ve lise öğrencilerinde adalet değeri üzerine bir TÜBİTAK 2204-A araştırma projesi.">
+<!-- Arama motorları yarışma bitene kadar siteyi listelemesin. Yarışma bittikten sonra bu satırı silebilirsin. -->
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ANONİMLİK NOTU: Bu sitede öğrenci, danışman, okul adı ve
-       şehir bilgisi bilerek yer almıyor. -->
+<header class="ust">
+  <a class="logo" href="#">Adalet Hikâyeleri</a>
+  <nav>
+    <a href="#proje">Proje</a>
+    <a href="#hikayeler">Hikâyeler</a>
+    <a href="#kaynakca">Kaynakça</a>
+  </nav>
+</header>
 
-  <header class="ust-bar">
-    <div class="kapsayici">
-      <a href="index.html" class="logo">Proje Adı</a>
-      <div class="sag">
-        <nav aria-label="Ana menü">
-          <ul class="menu">
-            <li><a href="index.html">Ana Sayfa</a></li>
-            <li><a href="index.html#ozet">Özet</a></li>
-            <li><a href="podcast.html">Podcast</a></li>
-            <li><a href="kayitlar.html">Kayıtlar</a></li>
-          </ul>
-        </nav>
-        <!-- Tema düğmesi: iki simge de burada, CSS hangisinin
-             görüneceğine karar verir. Açık modda ay (koyuya geç),
-             koyu modda güneş (açığa geç) görünür.
-             Neden emoji değil SVG: Emoji her cihazda farklı çizilir,
-             SVG her yerde aynı görünür ve rengi CSS'ten değişir. -->
-        <button class="tema-buton" type="button" aria-label="Koyu moda geç">
-          <svg class="ay" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
-          </svg>
-          <svg class="gunes" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.5"/>
-            <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>
-          </svg>
-        </button>
-        <button class="menu-buton" type="button" aria-label="Menü" aria-expanded="false">☰</button>
-      </div>
+<main>
+
+  <!-- GİRİŞ -->
+  <section class="giris">
+    <div class="giris-metin">
+      <h1>Kazanmak için neyi göze alırsın?</h1>
+      <p>Dört hafta, dört hikâye. Her birinde bir karakter, kazanmakla adil olmak arasında bir seçim yapmak zorunda kalıyor. Hikâyeleri dinle ve kendine sor: Ben olsam ne yapardım?</p>
+      <a class="buton" href="#hikayeler">Hikâyeleri dinle</a>
     </div>
-  </header>
+    <figure class="giris-gorsel">
+      <img src="img/defoe.jpg" alt="Alıntı: Adalet, haksız olan kişiye zulüm gibi gelir. Daniel Defoe" width="1536" height="1024">
+    </figure>
+  </section>
 
-  <main>
-
-    <!-- GİRİŞ -->
-    <div class="hero">
-      <div class="kapsayici">
-        <span class="ust-yazi">Lise araştırma projesi, 2027</span>
-        <h1>Projenin başlığı buraya</h1>
-        <p>Projenin hangi soruya cevap aradığını tek cümleyle anlatan kısa bir açıklama.</p>
-        <div class="buton-grubu">
-          <a href="#ozet" class="buton birincil">Projeyi incele</a>
-          <a href="podcast.html" class="buton ikincil">Podcast'i dinle</a>
-        </div>
-      </div>
+  <!-- PROJE -->
+  <section id="proje" class="proje">
+    <div class="proje-metin">
+      <h2>Proje hakkında</h2>
+      <p>Bu araştırma projesi, lise öğrencilerinin ahlaki ikilemlerde başkasının bakış açısını alabilmesinin, adalet değerini içselleştirmelerine etkisini inceliyor.</p>
+      <p>Deney grubundaki öğrencilerle her hafta adalet temalı bir hikâye üzerinde çalışıldı. Hikâyelerden biri okul öğrencileri tarafından tiyatroya uyarlanıp sahnelendi. Uygulamanın ardından öğrencilerle görüşmeler yapıldı.</p>
+      <!-- BURAYA: araştırma sorusu, yöntem ve sonuçlarınızın kısa özeti -->
+      <p class="not">Hikâyelerdeki tüm karakterler kurgusaldır.</p>
     </div>
+    <figure class="proje-gorsel">
+      <img src="img/ulken.jpg" alt="Alıntı: Ahlak ve adalet, toplum düzenini sağlayan ve insanı iyiye, doğruya yönelten iki temel değerdir. Ülken, 2001" width="1448" height="1086">
+    </figure>
+  </section>
 
-    <!-- PROJE ÖZETİ
-         Başlıklar, proje raporundaki ana bölümlerle aynı sırada.
-         Neden: Jüri raporu okuduysa sitede aynı yapıyı tanır. -->
-    <section id="ozet">
-      <div class="kapsayici">
-        <div class="bolum-basligi">
-          <h2>Proje özeti</h2>
-          <p>Raporumuzun kısa hali. Ayrıntılar proje raporunda yer alıyor.</p>
-        </div>
+  <!-- HİKÂYELER / PODCAST -->
+  <section id="hikayeler" class="hikayeler">
+    <h2>Hikâyeler</h2>
+    <p class="bolum-aciklama">Her haftanın hikâyesini sesli kitap olarak dinleyebilir, altından metnini okuyabilirsin.</p>
 
-        <div class="izgara">
-          <article class="kart vurgulu">
-            <h3>Amaç</h3>
-            <p>Projenin çözmeye çalıştığı problem ve araştırma sorusu.</p>
-          </article>
-          <article class="kart vurgulu">
-            <h3>Yöntem</h3>
-            <p>Veriyi nasıl topladığınız ve nasıl analiz ettiğiniz.</p>
-          </article>
-          <article class="kart vurgulu">
-            <h3>Bulgular</h3>
-            <p>Elde edilen sonuçlar, varsa sayılarla.</p>
-          </article>
-          <article class="kart vurgulu">
-            <h3>Sonuç ve öneriler</h3>
-            <p>Bulguların anlamı ve bundan sonra yapılabilecekler.</p>
-          </article>
-        </div>
+    <article class="hafta" style="--renk: var(--gul)">
+      <div class="hafta-icerik">
+        <p class="hafta-no">Hafta 1</p>
+        <h3>Başlık eklenecek</h3>
+        <p>Hikâyenin kısa özeti buraya gelecek.</p>
+        <audio controls preload="none" src="ses/hafta1.mp3"></audio>
+        <details>
+          <summary>Hikâyenin metnini oku</summary>
+          <p>Hikâye metni buraya gelecek.</p>
+        </details>
       </div>
-    </section>
+    </article>
 
-    <!-- SÜREÇ
-         Neden: Geliştirme sürecinin adım adım görünmesi, işin
-         size ait olduğunu gösterir. -->
-    <section>
-      <div class="kapsayici">
-        <div class="bolum-basligi">
-          <h2>Proje takvimi</h2>
-          <p>Projenin hangi aşamalardan geçtiği.</p>
-        </div>
-
-        <ol class="cizelge">
-          <li>
-            <span class="tarih">Ay Yıl</span>
-            <h3>Konu seçimi ve kaynak taraması</h3>
-            <p>Kısa açıklama.</p>
-          </li>
-          <li>
-            <span class="tarih">Ay Yıl</span>
-            <h3>Veri toplama</h3>
-            <p>Kısa açıklama.</p>
-          </li>
-          <li>
-            <span class="tarih">Ay Yıl</span>
-            <h3>Analiz</h3>
-            <p>Kısa açıklama.</p>
-          </li>
-          <li>
-            <span class="tarih">Ocak 2027</span>
-            <h3>Raporlama ve başvuru</h3>
-            <p>Kısa açıklama.</p>
-          </li>
-        </ol>
+    <article class="hafta" style="--renk: var(--gul)">
+      <img class="hafta-gorsel" src="img/hafta2.jpg" alt="Alıntı: Adalet topaldır; ağır ağır yürür fakat gideceği yere er ya da geç varır. Mirabeau" width="508" height="1024" loading="lazy">
+      <div class="hafta-icerik">
+        <p class="hafta-no">Hafta 2</p>
+        <h3>Herkese eşit ve adil davranır mısın?</h3>
+        <p>Gülin her yıl arka sırada oturur. Bu yıl, hep ön sırada oturan sessiz arkadaşı Ferit arkaya geçmek ister. Öğretmen Gülin'den yerini Ferit'le değiştirmesini ister, ama Gülin kabul etmez.</p>
+        <audio controls preload="none" src="ses/hafta2.mp3"></audio>
+        <details>
+          <summary>Hikâyenin metnini oku</summary>
+          <p>Hikâye metni buraya gelecek.</p>
+        </details>
       </div>
-    </section>
+    </article>
 
-    <!-- KAYNAKÇA
-         Neden: Başkasının bilgisini, görselini ya da verisini
-         kaynak göstermeden kullanmak intihaldir. -->
-    <section id="kaynakca">
-      <div class="kapsayici">
-        <div class="bolum-basligi">
-          <h2>Kaynakça</h2>
-        </div>
-
-        <ol class="kaynakca">
-          <li>Soyad, A. (Yıl). <em>Eserin adı</em>. Yayınevi.</li>
-          <li>Soyad, A. (Yıl). Makalenin adı. <em>Dergi Adı</em>, Cilt(Sayı), sayfa.</li>
-        </ol>
+    <article class="hafta" style="--renk: var(--seftali)">
+      <img class="hafta-gorsel" src="img/hafta3.jpg" alt="Alıntı: Adalet dünyadan kalkarsa insan hayatına değer verecek hiçbir şey kalmaz. Immanuel Kant" width="506" height="1024" loading="lazy">
+      <div class="hafta-icerik">
+        <p class="hafta-no">Hafta 3</p>
+        <h3>Aynanın İki Yüzü</h3>
+        <p>Doruk'un okulda ve ailesiyle yaşadığı sorunlar, umursamazlık ve zorbalık olarak davranışlarına yansır. Bir öğretmeninin onu fark etmesiyle hayatı iyi yönde değişir. Bu hikâye okul öğrencileri tarafından tiyatroya uyarlanıp sahnelendi.</p>
+        <audio controls preload="none" src="ses/hafta3.mp3"></audio>
+        <details>
+          <summary>Hikâyenin metnini oku</summary>
+          <p>Hikâye metni buraya gelecek.</p>
+        </details>
       </div>
-    </section>
+    </article>
 
-    <!-- BEYANLAR
-         Neden: Etik ve yapay zekâ beyanı açıkça yazılınca jüri
-         neyin size ait olduğunu net görür. -->
-    <section id="beyanlar">
-      <div class="kapsayici">
-        <div class="bolum-basligi">
-          <h2>Beyanlar</h2>
-        </div>
-
-        <div class="izgara">
-          <article class="kart">
-            <h3>Etik beyan</h3>
-            <p>Araştırmaya katılan herkes gönüllüdür ve yazılı izinleri alınmıştır. 18 yaşından küçük katılımcılar için veli onayı alınmıştır. Kayıtlar yalnızca izin verilen kapsamda yayımlanmaktadır.</p>
-          </article>
-          <article class="kart">
-            <h3>Yapay zekâ kullanım beyanı</h3>
-            <!-- Bu metni raporundaki beyanla aynı olacak şekilde güncelle.
-                 Neyin kimden geldiğini doğru yazmak önemli. -->
-            <p>Bu web sitesinin kod iskeleti ve podcast bölümlerinin taslak konuşma soruları bir yapay zekâ aracı (Claude) yardımıyla hazırlanmıştır. Projenin fikri, yöntemi, verileri, analizi ve podcast metinleri proje öğrencilerine aittir. Mini öyküler danışman öğretmenimiz tarafından yazılmıştır.</p>
-          </article>
-        </div>
+    <article class="hafta" style="--renk: var(--mor)">
+      <img class="hafta-gorsel" src="img/hafta4.jpg" alt="Alıntı: Adaletsizlik eden, adaletsizliğe uğrayandan çok daha mutsuzdur. Demokritos" width="508" height="1024" loading="lazy">
+      <div class="hafta-icerik">
+        <p class="hafta-no">Hafta 4</p>
+        <h3>Hayat herkes için adil mi?</h3>
+        <p>Emre ödevini yapmayı unutmuştur. Derslerde başarılı olan sınıf arkadaşı Okan, elindeki fazla ödevi ona vermeyi teklif eder, ama bir şartla: ileride söyleyeceği bir isteği yerine getirmesi. Kötü not almaktan ve ailesinin tepkisinden korkan Emre kabul eder.</p>
+        <audio controls preload="none" src="ses/hafta4.mp3"></audio>
+        <details>
+          <summary>Hikâyenin metnini oku</summary>
+          <p>Hikâye metni buraya gelecek.</p>
+        </details>
       </div>
-    </section>
+    </article>
+  </section>
 
-  </main>
+  <!-- KAYNAKÇA -->
+  <section id="kaynakca" class="kaynakca">
+    <h2>Kaynakça</h2>
+    <ul>
+      <li>Ülken, H. Z. (2001). <em>Kitabın adı.</em> Yayınevi. <!-- tam künyeyi ekle --></li>
+      <li>Alıntılar: Daniel Defoe, Mirabeau, Immanuel Kant, Demokritos. <!-- her alıntının kaynağını ekle --></li>
+    </ul>
+  </section>
 
-  <footer>
-    <div class="kapsayici">
-      <p>© <span id="yil">2027</span> Proje Adı</p>
-      <p>TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri Yarışması kapsamında hazırlanmıştır.</p>
-    </div>
-  </footer>
+</main>
 
-  <script src="js/main.js"></script>
+<footer>
+  <p>TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri Yarışması kapsamında hazırlanmıştır.</p>
+  <p>Bu web sitesinin kodlanmasında Claude (Anthropic) yapay zekâ aracından yardım alınmıştır.</p>
+</footer>
+
+<script>
+  // Ses dosyası henüz yüklenmemişse oynatıcının yerine bilgi yazısı göster
+  document.querySelectorAll('audio').forEach(function (ses) {
+    ses.addEventListener('error', function () {
+      var yazi = document.createElement('p');
+      yazi.className = 'ses-yok';
+      yazi.textContent = 'Sesli kitap yakında eklenecek.';
+      ses.replaceWith(yazi);
+    });
+    ses.load();
+  });
+</script>
 </body>
 </html>

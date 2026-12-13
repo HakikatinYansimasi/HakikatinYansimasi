@@ -1,0 +1,18 @@
+SİTEYİ TAMAMLAMAK İÇİN YAPILACAKLAR
+===================================
+
+1) SES DOSYALARI
+   MP3 dosyalarını "ses" klasörüne tam olarak şu adlarla koy:
+   hafta1.mp3, hafta2.mp3, hafta3.mp3, hafta4.mp3
+   (Türkçe karakter ve boşluk kullanma. Dosya yoksa sitede "Sesli kitap yakında eklenecek" yazar.)
+
+2) index.html İÇİNDE DOLDURULACAK YERLER
+   - Hafta 1: başlık ve özet
+   - Her haftada "Hikâye metni buraya gelecek." yazan yere hikâyenin tam metni
+   - Proje hakkında: araştırma sorusu ve sonuçlar
+   - Kaynakça: Ülken (2001) tam künyesi ve alıntıların kaynakları
+
+3) GITHUB PAGES'TE YAYINLAMA
+   - GitHub'da yeni repo aç, bu klasördeki her şeyi yükle (index.html en üstte olmalı)
+   - Settings > Pages > Branch: main > Save
+   - Birkaç dakika sonra site: kullaniciadi.github.io/repo-adi
