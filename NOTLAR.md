@@ -12,6 +12,7 @@ Bu dosya, raporda yapay zekâ kullanımını beyan etmek ve geliştirme sürecin
 | 1 Aralık 2026 | Claude (Anthropic) | Renkler lacivert-turuncu-beyaz yapıldı; açık/koyu mod düğmesi (ay/güneş simgeli) eklendi. | Renk ve özellik kararı benim. |
 | 1 Aralık 2026 | Claude (Anthropic) | Podcast sayfası düzenlendi: 4 bölüm (kopya, saygı, sorumluluk, empati) için başlık, kısa tanıtım ve konuşma soruları; mini öyküler bölümü. Bölüm metinleri boş bırakıldı. | Konu seçimi danışmanla birlikte bizim. Bölüm metinlerini biz yazacağız, danışman okuyacak. _(Soruları değiştirdiysen buraya yaz.)_ |
 | 14 Aralık 2026 | Claude (Anthropic) | Site baştan yenilendi: tek sayfa, şeftali tonları, çiçekli alıntı görselleri, Hafta 1–4 hikâyeleri için sesli kitap oynatıcısı ve açılır metin bölümü, kaynakça. Eski sayfalar (podcast, kayıtlar) kaldırıldı; git geçmişinde duruyor. | Renk (şeftali), alıntı görselleri, hikâyeler ve özet metinleri benim. |
+| 16 Aralık 2026 | Claude (Anthropic) | Danışmanın sesli notuna göre boş bölümler eklendi: Adalet üzerine (kaynaklı bilgilendirme), hafta hafta süreç, etkinlik fotoğrafları, hikâyelerin yazarı. | İstenen bölümler danışmanımızın notundan. |
 
 ## Podcast için notlar
 
