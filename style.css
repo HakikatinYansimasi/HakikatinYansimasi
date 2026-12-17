@@ -111,6 +111,11 @@ section { padding: 64px 0; }
 .hafta-icerik > p { max-width: 38em; }
 .hafta-no { color: var(--renk); font-weight: 600; margin: 0 0 4px; }
 .hafta h3 { color: var(--renk); }
+.soru {
+  font-family: var(--baslik); font-style: italic; font-size: 1.2rem;
+  color: var(--renk); background: var(--zemin);
+  border-radius: 12px; padding: 14px 18px; margin: 16px 0;
+}
 
 audio { width: 100%; max-width: 520px; margin: 12px 0 8px; accent-color: var(--renk); }
 .ses-yok { color: var(--soluk); font-style: italic; margin: 12px 0; }

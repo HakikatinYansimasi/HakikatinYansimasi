@@ -14,6 +14,7 @@ Bu dosya, raporda yapay zekâ kullanımını beyan etmek ve geliştirme sürecin
 | 14 Aralık 2026 | Claude (Anthropic) | Site baştan yenilendi: tek sayfa, şeftali tonları, çiçekli alıntı görselleri, Hafta 1–4 hikâyeleri için sesli kitap oynatıcısı ve açılır metin bölümü, kaynakça. Eski sayfalar (podcast, kayıtlar) kaldırıldı; git geçmişinde duruyor. | Renk (şeftali), alıntı görselleri, hikâyeler ve özet metinleri benim. |
 | 16 Aralık 2026 | Claude (Anthropic) | Danışmanın sesli notuna göre boş bölümler eklendi: Adalet üzerine (kaynaklı bilgilendirme), hafta hafta süreç, etkinlik fotoğrafları, hikâyelerin yazarı. | İstenen bölümler danışmanımızın notundan. |
 | 17 Aralık 2026 | Claude (Anthropic) | Ekibin hazırladığı kartlardaki metinler siteye işlendi: problem ve amaç, üç bilgilendirme yazısı, Mevlânâ sözü, Hafta 1 hikâyesi, haftalık süreç, kaynakça. | Metinlerin hepsi bizim; Claude sadece siteye yerleştirdi. |
+| 17 Aralık 2026 (akşam) | Claude (Anthropic) | Ekibin yazdığı dört haftalık hikâye özetleri ve "Sen olsaydın?" soruları hikâye kartlarına ve süreç bölümüne eklendi; küçük yazım düzeltmeleri yapıldı. | Hikâyeler ve sorular bizim. |
 
 ## Podcast için notlar
 
