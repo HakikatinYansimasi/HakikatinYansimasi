@@ -125,7 +125,7 @@ details p { margin-top: 12px; }
 
 /* Bilgilendirme */
 .bilgi, .surec, .galeri, .yazar { border-top: 1px solid var(--cizgi); }
-.bilgi-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+.bilgi-liste { display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
 .bilgi-yazi { background: var(--kart); border-radius: 16px; padding: 28px; }
 .kaynak { font-size: .95rem; color: var(--soluk); border-top: 1px solid var(--cizgi); padding-top: 10px; margin-bottom: 0; }
 
@@ -147,9 +147,15 @@ details p { margin-top: 12px; }
 .foto figcaption { padding: 10px 14px; font-size: .95rem; color: var(--soluk); }
 
 /* Yazar */
-.yazar { display: grid; grid-template-columns: 220px 1fr; gap: 36px; align-items: center; }
-.yazar-foto { aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--kart); color: var(--soluk); }
-@media (max-width: 760px) { .yazar { grid-template-columns: 1fr; } .yazar-foto { width: 160px; } }
+.yazar p { max-width: 40em; }
+
+/* Söz */
+.soz { margin: 0 0 36px; padding: 8px 0 8px 24px; border-left: 4px solid var(--gul); }
+.soz p { font-family: var(--baslik); font-style: italic; font-size: 1.4rem; margin: 0 0 6px; max-width: 30em; }
+.soz cite { color: var(--soluk); font-style: normal; }
+
+/* Proje alt başlığı */
+.proje-metin h3 { margin-top: 1.2em; }
 
 /* Kaynakça */
 .kaynakca { border-top: 1px solid var(--cizgi); }
