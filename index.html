@@ -441,18 +441,31 @@
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
       var ac = patlamaSesi.ac || (patlamaSesi.ac = new AC());
-      if (ac.state !== 'running') return; // ziyaretçi henüz hiç tıklamadıysa ses sonradan gecikmeli çalmasın
-      var n = ac.currentTime, uzunluk = Math.floor(ac.sampleRate * 0.25);
+      if (ac.state !== 'running') ac.resume();
+      if (ac.state !== 'running') return; // ziyaretçi hiç tıklamadıysa tarayıcı sese izin vermez
+      var n = ac.currentTime + 0.01, ana = ac.createGain();
+      ana.gain.value = 0.35; // genel ses seviyesi (kısık)
+      ana.connect(ac.destination);
+      // 1) "pat": kısa, boğuk patlama
+      var uzunluk = Math.floor(ac.sampleRate * 0.18);
       var tampon = ac.createBuffer(1, uzunluk, ac.sampleRate), d = tampon.getChannelData(0);
-      for (var i = 0; i < uzunluk; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / uzunluk, 4);
+      for (var i = 0; i < uzunluk; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / uzunluk, 5);
       var gurultu = ac.createBufferSource(); gurultu.buffer = tampon;
-      var filtre = ac.createBiquadFilter(); filtre.type = 'bandpass'; filtre.frequency.value = 1800; filtre.Q.value = 0.8;
-      var ses = ac.createGain(); ses.gain.setValueAtTime(0.06, n); ses.gain.exponentialRampToValueAtTime(0.001, n + 0.25);
-      gurultu.connect(filtre).connect(ses).connect(ac.destination); gurultu.start(n);
+      var filtre = ac.createBiquadFilter(); filtre.type = 'lowpass'; filtre.frequency.value = 2200;
+      var patSes = ac.createGain(); patSes.gain.setValueAtTime(0.9, n); patSes.gain.exponentialRampToValueAtTime(0.001, n + 0.18);
+      gurultu.connect(filtre).connect(patSes).connect(ana); gurultu.start(n);
       var tik = ac.createOscillator(), tikSes = ac.createGain();
-      tik.frequency.setValueAtTime(420, n); tik.frequency.exponentialRampToValueAtTime(90, n + 0.12);
-      tikSes.gain.setValueAtTime(0.05, n); tikSes.gain.exponentialRampToValueAtTime(0.001, n + 0.14);
-      tik.connect(tikSes).connect(ac.destination); tik.start(n); tik.stop(n + 0.15);
+      tik.frequency.setValueAtTime(260, n); tik.frequency.exponentialRampToValueAtTime(70, n + 0.1);
+      tikSes.gain.setValueAtTime(0.7, n); tikSes.gain.exponentialRampToValueAtTime(0.001, n + 0.12);
+      tik.connect(tikSes).connect(ana); tik.start(n); tik.stop(n + 0.13);
+      // 2) konfeti şıngırtısı: birkaç kısa, yüksek "tın"
+      [1568, 2093, 1760, 2637, 2349].forEach(function (f, j) {
+        var t = n + 0.06 + j * 0.07 + Math.random() * 0.02;
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        o.connect(g).connect(ana); o.start(t); o.stop(t + 0.24);
+      });
     } catch (e) {}
   }
   // Tarayıcılar sesi ancak ziyaretçi bir yere dokunduktan/tıkladıktan sonra çalar: ilk etkileşimde ses motorunu aç
