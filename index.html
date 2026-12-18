@@ -393,19 +393,22 @@
   // Üstteki okuma çubuğu ve menü gölgesi
   var cubuk = document.querySelector('.ilerleme'), ust = document.querySelector('.ust');
   var kutlandi = false;
-  window.addEventListener('scroll', function () {
-    var h = document.documentElement;
-    var oran = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
-    cubuk.style.transform = 'scaleX(' + oran + ')';
-    ust.classList.toggle('kaydi', h.scrollTop > 40);
-    if (oran > 0.995 && !kutlandi) { kutlandi = true; kutla(); }
-    if (oran < 0.85) kutlandi = false; // yukarı çıkıp tekrar inince yine patlasın
-  }, { passive: true });
+  function kaydirmaKontrol() {
+    var h = document.scrollingElement || document.documentElement;
+    var y = window.scrollY || h.scrollTop;
+    var max = Math.max(1, h.scrollHeight - window.innerHeight);
+    var kalan = max - y; // en alta kaç piksel kaldı
+    cubuk.style.transform = 'scaleX(' + (kalan <= 2 ? 1 : Math.min(1, y / max)) + ')';
+    ust.classList.toggle('kaydi', y > 40);
+    if (kalan <= 4 && !kutlandi) { kutlandi = true; kutla(); }   // çubuk doldu
+    if (kalan > 150) kutlandi = false;                          // biraz yukarı çıkınca tekrar hazır
+  }
+  window.addEventListener('scroll', kaydirmaKontrol, { passive: true });
+  window.addEventListener('resize', kaydirmaKontrol);
 
-  // Sayfanın sonuna gelince: konfeti + çok kısık bir patlama sesi
+  // Sayfanın sonuna gelince: hafif konfeti + kısa, kısık bir patlama sesi
   function kutla() {
     patlamaSesi();
-    if (azHareket) return;
     var tuval = document.createElement('canvas');
     tuval.className = 'konfeti';
     document.body.appendChild(tuval);
@@ -415,18 +418,19 @@
     // Az sayıda parça, ekranın üstünden yaprak gibi sallanarak süzülür
     var adet = innerWidth < 600 ? 22 : 38, parcalar = [];
     for (var i = 0; i < adet; i++) {
-      parcalar.push({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * 0.5,
-        hiz: 1.2 + Math.random() * 1.4, salla: Math.random() * Math.PI * 2, genlik: 0.6 + Math.random() * 1.2,
+      parcalar.push({ x: Math.random() * innerWidth, y: -15 - Math.random() * innerHeight * 0.15,
+        hiz: (2.2 + Math.random() * 1.6) * Math.max(1, innerHeight / 800), salla: Math.random() * Math.PI * 2, genlik: 0.6 + Math.random() * 1.2,
         w: 6 + Math.random() * 5, h: 9 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.08,
         renk: renkler[i % renkler.length] });
     }
-    var bas = performance.now(), toplam = 4200;
+    var bas = performance.now(), onceki = bas, toplam = 4500;
     (function ciz(t) {
-      var gecen = t - bas;
+      var gecen = t - bas, k = Math.min(6, (t - onceki) / 16.67); // kare hızından bağımsız: 60 fps'e göre ölçekle
+      onceki = t;
       c.clearRect(0, 0, innerWidth, innerHeight);
       c.globalAlpha = Math.max(0, 1 - Math.max(0, gecen - (toplam - 900)) / 900);
       parcalar.forEach(function (p) {
-        p.salla += 0.035; p.y += p.hiz; p.x += Math.sin(p.salla) * p.genlik; p.r += p.vr;
+        p.salla += 0.035 * k; p.y += p.hiz * k; p.x += Math.sin(p.salla) * p.genlik * k; p.r += p.vr * k;
         c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.fillStyle = p.renk;
         c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.salla))); c.restore();
       });
@@ -437,7 +441,7 @@
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
       var ac = patlamaSesi.ac || (patlamaSesi.ac = new AC());
-      if (ac.state === 'suspended') ac.resume();
+      if (ac.state !== 'running') return; // ziyaretçi henüz hiç tıklamadıysa ses sonradan gecikmeli çalmasın
       var n = ac.currentTime, uzunluk = Math.floor(ac.sampleRate * 0.25);
       var tampon = ac.createBuffer(1, uzunluk, ac.sampleRate), d = tampon.getChannelData(0);
       for (var i = 0; i < uzunluk; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / uzunluk, 4);
@@ -451,10 +455,11 @@
       tik.connect(tikSes).connect(ac.destination); tik.start(n); tik.stop(n + 0.15);
     } catch (e) {}
   }
-  // Tarayıcılar sesi ancak bir tıklamadan sonra çalmaya izin verir: ilk tıklamada ses motorunu hazırla
-  window.addEventListener('pointerdown', function () {
+  // Tarayıcılar sesi ancak ziyaretçi bir yere dokunduktan/tıkladıktan sonra çalar: ilk etkileşimde ses motorunu aç
+  function sesiAc() {
     try { var AC = window.AudioContext || window.webkitAudioContext; patlamaSesi.ac = patlamaSesi.ac || new AC(); patlamaSesi.ac.resume(); } catch (e) {}
-  }, { once: true });
+  }
+  ['pointerdown', 'keydown', 'touchend'].forEach(function (olay) { window.addEventListener(olay, sesiAc, { passive: true }); });
 </script>
 </body>
 </html>
