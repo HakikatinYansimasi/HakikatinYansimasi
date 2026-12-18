@@ -3,25 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kazanmak İçin Neyi Göze Alırsın? | Adalet Hikayeleri</title>
-<meta name="claude:search" content="Adalet temalı bir lise araştırma projesinin tanıtım sitesi. Ziyaretçi dört haftalık hikayenin özetlerini okur, sesli kitaplarını dinler ve metinlerini açar. Açık şeftali zemin üzerinde çiçekli alıntı görselleri, haftalara göre pembe, şeftali ve mor vurgular var. Podcast ve proje tanıtım sayfası.">
-
+<title>Hakikatin Yansıması | Adalet Hikayeleri</title>
 <meta name="description" content="Ahlaki ikilemlerde bakış açısı alma ve lise öğrencilerinde adalet değeri üzerine bir TÜBİTAK 2204-A araştırma projesi.">
-<!-- Arama motorları yarışma bitene kadar siteyi listelemesin. Yarışma bittikten sonra bu satırı silebilirsin. -->
+<!-- Arama motorları yarışma bitene kadar siteyi listelemesin. -->
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E1726">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<div class="ilerleme" aria-hidden="true"></div>
+
 <header class="ust">
-  <a class="logo" href="#">Adalet Hikayeleri</a>
-  <nav>
+  <a class="logo" href="#"><span class="logo-ayna" aria-hidden="true"></span>Hakikatin Yansıması</a>
+  <nav aria-label="Ana menü">
+    <a class="sesli" href="#hikayeler"><span aria-hidden="true">🎧</span> Sesli Kitap</a>
     <a href="#proje">Proje</a>
     <a href="#surec">Süreç</a>
-    <a href="#hikayeler">Hikayeler</a>
+    <a href="#bulgular">Bulgular</a>
     <a href="#podcast">Podcast</a>
     <a href="#galeri">Etkinlikler</a>
     <a href="#kaynakca">Kaynakça</a>
@@ -29,84 +31,113 @@
   </nav>
 </header>
 
+<!-- GİRİŞ -->
+<section class="giris">
+  <div class="giris-arka" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="giris-ic">
+    <p class="ust-etiket">TÜBİTAK 2204-A · Değerler Eğitimi</p>
+    <h1>Kazanmak için <em>neyi</em> göze alırsın?</h1>
+    <p class="yansima" aria-hidden="true">Kazanmak için <em>neyi</em> göze alırsın?</p>
+    <p class="giris-yazi">Dört hafta, dört hikaye. Her birinde bir karakter, kazanmakla adil olmak arasında bir seçim yapmak zorunda kalıyor. Hikayeleri dinle ve kendine sor: Ben olsam ne yapardım?</p>
+    <div class="butonlar">
+      <a class="buton" href="#hikayeler"><span aria-hidden="true">🎧</span> Sesli kitabı dinle</a>
+      <a class="buton cizgili" href="#bulgular">Sonuçları gör</a>
+    </div>
+    <dl class="sayilar">
+      <div><dt><span class="sayac" data-hedef="4">4</span></dt><dd>öğrenci yazımı hikaye</dd></div>
+      <div><dt><span class="sayac" data-hedef="4">4</span></dt><dd>haftalık atölye</dd></div>
+      <div><dt><span class="sayac" data-hedef="60">60</span></dt><dd>katılımcı öğrenci</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="bant" aria-hidden="true"><div class="bant-ic">
+  <span>Kopya çekildiğini görsen söyler miydin?</span><span>Yerini arkadaşına verir miydin?</span><span>Zorbanın hikayesini bilseydin?</span><span>O teklifi kabul eder miydin?</span><span>Kendi lehine olan her şey adil midir?</span>
+  <span>Kopya çekildiğini görsen söyler miydin?</span><span>Yerini arkadaşına verir miydin?</span><span>Zorbanın hikayesini bilseydin?</span><span>O teklifi kabul eder miydin?</span><span>Kendi lehine olan her şey adil midir?</span>
+</div></div>
+
 <main>
 
-  <!-- GİRİŞ -->
-  <section class="giris">
-    <div class="giris-metin">
-      <h1>Kazanmak için neyi göze alırsın?</h1>
-      <p>Dört hafta, dört hikaye. Her birinde bir karakter, kazanmakla adil olmak arasında bir seçim yapmak zorunda kalıyor. Hikayeleri dinle ve kendine sor: Ben olsam ne yapardım?</p>
-      <a class="buton" href="#hikayeler">Hikayeleri dinle</a>
-    </div>
-    <figure class="giris-gorsel">
-      <img src="img/defoe.jpg" alt="Alıntı: Adalet, haksız olan kişiye zulüm gibi gelir. Daniel Defoe" width="1536" height="1024">
-    </figure>
-  </section>
-
   <!-- PROJE -->
-  <section id="proje" class="proje">
-    <div class="proje-metin">
+  <section id="proje" class="proje bolum">
+    <div class="proje-metin reveal">
+      <p class="etiket">Proje</p>
       <h2>Proje hakkında</h2>
       <p>Öğrenciler, onları hayata hazırlayan okullarda sınav başarısı, sosyal kabul ve sorumluluklar gibi konularda yaşadıkları problemler karşısında adaletli olmakla ilgili çelişkiler yaşayabilmektedir. Bir olayı değerlendirirken kişilerin amacı, koşulları ve söz hakkının olması göz ardı edilerek kişilerin haklarına girilebilmektedir.</p>
       <p>Bu problemden hareketle projede, adalet ve ahlak temelli problemleri kendi kurgularıyla birleştiren proje öğrencileri dört ayrı hikaye yazmıştır.</p>
       <h3>Projenin amacı</h3>
       <p>Öğrencileri içinde yaşadığı çevredeki gerçek yaşam problemleriyle yüzleştirerek toplumsal farkındalıklarını artırmak; bu problemlere çözüm üretme sürecine farklı perspektiflerden bakmalarını sağlamak ve ahlaki açıdan en adaletli çözümü düşünerek, konuşarak ve tartışarak buldurmaktır.</p>
-      <!-- BURAYA: sonuçlarınızın kısa özeti -->
       <p class="not">Hikayelerdeki tüm karakterler kurgusaldır.</p>
     </div>
-    <figure class="proje-gorsel">
-      <img src="img/ulken.jpg" alt="Alıntı: Ahlak ve adalet, toplum düzenini sağlayan ve insanı iyiye, doğruya yönelten iki temel değerdir. Ülken, 2001" width="1448" height="1086">
-    </figure>
+    <blockquote class="alinti-kart reveal">
+      <p>Ahlak ve adalet, toplum düzenini sağlayan ve insanı iyiye, doğruya yönelten iki temel değerdir.</p>
+      <cite>Hilmi Ziya Ülken, 2001</cite>
+    </blockquote>
   </section>
 
-  <!-- BİLGİLENDİRME: rapordan alınan bölümler, her birinin altında kaynağı -->
-  <section id="bilgi" class="bilgi">
-    <h2>Adalet üzerine</h2>
-    <blockquote class="soz">
-      <p>İlahi adalette zaman aşımı yoktur. O bir gün mutlaka tecelli edecektir.</p>
-      <cite>Mevlana</cite>
-    </blockquote>
+  <!-- YÖNTEM -->
+  <section class="yontem bolum">
+    <div class="yontem-izgara">
+      <div class="yontem-kutu reveal"><span class="ikon" aria-hidden="true">✍️</span><h3>Öğrenciler yazdı</h3><p>Hikayeler, okul hayatında karşılaşılabilecek olaylardan yola çıkarak proje öğrencileri tarafından yazıldı.</p></div>
+      <div class="yontem-kutu reveal"><span class="ikon" aria-hidden="true">🔀</span><h3>Bölüm bölüm, farklı gözlerden</h3><p>Hikayeler parça parça anlatıldı; her bölümde başka bir karakterin bakış açısı açıldı ve öğrencilere gerekçeli sorular soruldu.</p></div>
+      <div class="yontem-kutu reveal"><span class="ikon" aria-hidden="true">📊</span><h3>Önce ve sonra ölçüldü</h3><p>30 kişilik deney ve 30 kişilik kontrol grubuna uygulama öncesinde ve sonrasında Adalet Değeri İçselleştirme Ölçeği uygulandı.</p></div>
+    </div>
+  </section>
+
+  <!-- BİLGİLENDİRME -->
+  <section id="bilgi" class="bilgi bolum">
+    <p class="etiket reveal">Arka plan</p>
+    <h2 class="reveal">Adalet üzerine</h2>
     <div class="bilgi-liste">
-      <article class="bilgi-yazi">
+      <article class="bilgi-yazi reveal">
         <h3>Ahlak, adalet ve eğitim</h3>
         <p>Ahlak ve adalet, bir toplumun var olabilmesi için oldukça gerekli iki olgudur. Bu nedenle Milli Eğitim Temel Kanunu'nda belirtilen amaçlar arasında, milli değerler bağlamında ahlaki açıdan dengeli bireyler yetiştirmek yer almaktadır.</p>
         <p class="kaynak">Kaynak: Milli Eğitim Temel Kanunu (1973), madde 2.</p>
       </article>
-      <article class="bilgi-yazi">
+      <article class="bilgi-yazi reveal">
         <h3>Değerleri içselleştirmek</h3>
         <p>İnsan, içinde yaşadığı topluma sosyal açıdan uyum sağlayarak ve etkileşim kurarak anlam bulan bir varlıktır. Sosyal uyum sağlamasında ve etkileşim kurmasında, kişinin içinde yaşadığı çevrenin kabul ettiği değerleri bilmesi, anlaması ve içselleştirmesi önemli bir etkendir.</p>
-        <p class="kaynak">Kaynak: eklenecek</p>
+        <p class="kaynak">Kaynak: Proje raporu, Amaç bölümü.</p>
       </article>
-      <article class="bilgi-yazi">
+      <article class="bilgi-yazi reveal">
         <h3>Değerler birer pusuladır</h3>
         <p>Değerler, kişilerin erdemli ve ahlaklı olması yolunda onlara yardımcı olan pusulalardır. Türkiye Yüzyılı Maarif Modeli; sevgi, saygı, dostluk, merhamet, dürüstlük, mahremiyet, sabır, adalet, duyarlılık ve mütevazılık gibi değerleri temel almıştır. Proje kapsamında yazılan tüm öykülerde bu değerlerin birçoğundan faydalanılmış, özellikle adalet değeri üzerinde durulmuştur.</p>
         <p class="kaynak">Kaynak: Milli Eğitim Bakanlığı (2024), Türkiye Yüzyılı Maarif Modeli: Öğretim Programları Ortak Metni.</p>
       </article>
+      <article class="bilgi-yazi reveal">
+        <h3>Edebiyat bir araç</h3>
+        <p>Edebiyat, öğretilmek istenen değerleri gerçek hayatın bir parçası haline dönüştürerek insanların öğrenmesine açık hale getirir. Projede hikayeler, adalet değerini somutlaştırmak için bir araç olarak kullanıldı.</p>
+        <p class="kaynak">Kaynak: Aras (2014); Taştan (2019).</p>
+      </article>
     </div>
   </section>
 
-  <!-- SÜREÇ: hafta hafta yapılanlar -->
-  <section id="surec" class="surec">
-    <h2>Hafta hafta neler yaptık?</h2>
+  <!-- SÜREÇ -->
+  <section id="surec" class="surec bolum">
+    <p class="etiket reveal">Süreç</p>
+    <h2 class="reveal">Hafta hafta neler yaptık?</h2>
     <ol class="zaman">
-      <li><strong>Hafta 1</strong><p>Ayça ve Ahmet'in hikayesi okundu. Öğrencilere "Ahmet'in yerinde olsaydınız Ayça'nın kopya çektiğini söyler miydiniz?" sorusu soruldu ve cevaplarını gerekçelendirmeleri istendi.</p></li>
-      <li><strong>Hafta 2</strong><p>Gülin'in hikayesi üzerinden adalet kavramı incelendi. Öğrencilere "Gülin olsaydınız bu değişikliği kabul eder miydiniz?" sorusu soruldu.</p></li>
-      <li><strong>Hafta 3</strong><p>Okulda zorbalık ve adalet konulu "Aynanın İki Yüzü" hikayesi, okul öğrencileri tarafından tiyatro metnine dönüştürülerek sahnede sergilendi.</p></li>
-      <li><strong>Hafta 4</strong><p>Emre ve Okan'ın hikayesi ele alındı. Öğrencilere "Emre olsaydınız Okan'ın teklifini en başta kabul eder miydiniz?" sorusu soruldu.</p></li>
+      <li class="reveal"><span class="nokta" aria-hidden="true"></span><strong>Hafta 1</strong><h3>Başarı için neleri göze alırsın?</h3><p>Ayça ve Ahmet'in hikayesi önce Ayça'nın, sonra Ahmet'in gözünden anlatıldı. Öğrencilere her bölümden sonra gerekçeli sorular soruldu; hikayenin sonunda ilk cevaplarını değiştirmek isteyip istemedikleri soruldu.</p></li>
+      <li class="reveal"><span class="nokta" aria-hidden="true"></span><strong>Hafta 2</strong><h3>Herkese eşit ve adil davranır mısın?</h3><p>Gülin'in yerini sınıf arkadaşına vermesi istenen hikaye okundu. Arkadaşının neden bunu istediği ortaya çıktıktan sonra öğrencilere aynı soru yeniden soruldu.</p></li>
+      <li class="reveal"><span class="nokta" aria-hidden="true"></span><strong>Hafta 3</strong><h3>Aynanın İki Yüzü</h3><p>Zorbalık ve adalet konulu hikaye, okul öğrencileri tarafından iki sahnelik bir tiyatro oyununa dönüştürülüp sergilendi. Sahne arasında sorular yazılı olarak soruldu; öğrencilerin isteği üzerine hikaye sonunda baştan sona okundu.</p></li>
+      <li class="reveal"><span class="nokta" aria-hidden="true"></span><strong>Hafta 4</strong><h3>Hayat herkes için adil mi?</h3><p>Emre ve Okan'ın hikayesiyle atölye çalışması yapıldı. Ardından okula davet edilen bir yazar, hikayedeki ahlaki paradoksları öğrencilerle birlikte tartıştı.</p></li>
     </ol>
   </section>
 
-  <!-- HİKAYELER / PODCAST -->
-  <section id="hikayeler" class="hikayeler">
-    <h2>Hikayeler</h2>
-    <p class="bolum-aciklama">Her haftanın hikayesini sesli kitap olarak dinleyebilir, altından metnini okuyabilirsin.</p>
+  <!-- SESLİ KİTAP / HİKAYELER -->
+  <section id="hikayeler" class="hikayeler bolum">
+    <p class="etiket reveal">🎧 Sesli kitap</p>
+    <h2 class="reveal">Hikayeleri dinle</h2>
+    <p class="bolum-aciklama reveal">Her haftanın hikayesini sesli kitap olarak dinleyebilir, altından metnini okuyabilirsin.</p>
 
-    <article class="hafta" style="--renk: var(--gul)">
+    <article class="hafta reveal" style="--renk: var(--t1)">
+      <blockquote class="hafta-alinti"><span class="buyuk-tirnak" aria-hidden="true">“</span><p>Adalet, haksız olan kişiye zulüm gibi gelir.</p><cite>Daniel Defoe</cite></blockquote>
       <div class="hafta-icerik">
         <p class="hafta-no">Hafta 1</p>
         <h3>Başarı için neleri göze alırsın?</h3>
         <p>Hikaye, kopya çeken Ayça ile onu gören Ahmet'in hikayesiyle başlar. Ahmet'in maddi durumu kötü olduğu için tek çaresi okumaktır. Ayça, korkularından dolayı çektiği kopyayı kimseye söylememesi için Ahmet'e yalvarır. Ahmet onun isteğini geri çevirmez, ama bu durum ortalamasını etkiler ve okul birinciliğini çok az puanla kaçırır. İstediği okula gidemez ve maddi sıkıntılarla üniversite okumak zorunda kalır.</p>
         <p class="soru">Ahmet'in yerinde olsaydınız Ayça'nın kopya çektiğini söyler miydiniz?</p>
+        <div class="oylama" data-evet="14" data-hayir="7" data-belki="9"></div>
         <audio controls preload="none" src="ses/hafta1.mp3"></audio>
         <details>
           <summary>Hikayenin metnini oku</summary>
@@ -115,13 +146,14 @@
       </div>
     </article>
 
-    <article class="hafta" style="--renk: var(--gul)">
-      <img class="hafta-gorsel" src="img/hafta2.jpg" alt="Alıntı: Adalet topaldır; ağır ağır yürür fakat gideceği yere er ya da geç varır. Mirabeau" width="508" height="1024" loading="lazy">
+    <article class="hafta reveal" style="--renk: var(--t2)">
+      <blockquote class="hafta-alinti"><span class="buyuk-tirnak" aria-hidden="true">“</span><p>Adalet topaldır; ağır ağır yürür fakat gideceği yere er ya da geç varır.</p><cite>Mirabeau</cite></blockquote>
       <div class="hafta-icerik">
         <p class="hafta-no">Hafta 2</p>
         <h3>Herkese eşit ve adil davranır mısın?</h3>
         <p>Gülin hep en arkada oturan ve sınıfa hakim olan bir öğrencidir. Bir gün sınıf öğretmeni yer değişikliği yapmaya karar verir. En önde oturan sessiz, sakin ve içine kapanık çocuk ilk defa kendini gösterir ve bir istekte bulunur: Gülin'in yerine geçmek. Öğretmen Gülin'e oradan kalkmasını söyler.</p>
         <p class="soru">Gülin olsaydınız bu değişikliği kabul eder miydiniz?</p>
+        <div class="oylama" data-evet="7" data-hayir="19" data-belki="4"></div>
         <audio controls preload="none" src="ses/hafta2.mp3"></audio>
         <details>
           <summary>Hikayenin metnini oku</summary>
@@ -130,13 +162,14 @@
       </div>
     </article>
 
-    <article class="hafta" style="--renk: var(--seftali)">
-      <img class="hafta-gorsel" src="img/hafta3.jpg" alt="Alıntı: Adalet dünyadan kalkarsa insan hayatına değer verecek hiçbir şey kalmaz. Immanuel Kant" width="506" height="1024" loading="lazy">
+    <article class="hafta reveal" style="--renk: var(--t3)">
+      <blockquote class="hafta-alinti"><span class="buyuk-tirnak" aria-hidden="true">“</span><p>Adalet dünyadan kalkarsa insan hayatına değer verecek hiçbir şey kalmaz.</p><cite>Immanuel Kant</cite></blockquote>
       <div class="hafta-icerik">
         <p class="hafta-no">Hafta 3</p>
         <h3>Aynanın İki Yüzü</h3>
         <p>Doruk okulda zorbalık yapan, arkadaşlarıyla dalga geçen ve hiç arkadaşı olmayan bir çocuktur. Anne ve babasıyla bir aile olamamışlardır; aynı evde yaşasalar da birbirinden habersiz yabancılar gibidirler. Doruk ailesinden hiç ilgi ve sevgi görmez, dertlerini anlatacak kimsesi yoktur. Edebiyat öğretmeninin onu anlamaya çalışmasıyla hayatı düzelir ve öğretmeni onun hayatına yön verir. Bu hikaye tiyatro oyunu olarak sahnelendi.</p>
         <p class="soru">Doruk gibi zorbaların duvarın arkasında yaşadıklarını bilseydiniz, onlara karşı tutumunuz değişir miydi?</p>
+        <div class="oylama" data-evet="8" data-hayir="16" data-belki="6"></div>
         <audio controls preload="none" src="ses/hafta3.mp3"></audio>
         <details>
           <summary>Hikayenin metnini oku</summary>
@@ -153,13 +186,14 @@
       </div>
     </article>
 
-    <article class="hafta" style="--renk: var(--mor)">
-      <img class="hafta-gorsel" src="img/hafta4.jpg" alt="Alıntı: Adaletsizlik eden, adaletsizliğe uğrayandan çok daha mutsuzdur. Demokritos" width="508" height="1024" loading="lazy">
+    <article class="hafta reveal" style="--renk: var(--t4)">
+      <blockquote class="hafta-alinti"><span class="buyuk-tirnak" aria-hidden="true">“</span><p>Adaletsizlik eden, adaletsizliğe uğrayandan çok daha mutsuzdur.</p><cite>Demokritos</cite></blockquote>
       <div class="hafta-icerik">
         <p class="hafta-no">Hafta 4</p>
         <h3>Hayat herkes için adil mi?</h3>
         <p>Emre, telafisi olmayan bir ödevi yapmayı unutur. Öğretmenlerin gözdesi olan çalışkan Okan, fazladan yaptığı ödevi, istediklerini yapması karşılığında Emre'ye vermeyi teklif eder. Ailesinden azar işitmemek için Emre teklifi kabul eder. Okan ondan öğretmenine saygısızlık yapmak, arkadaşlarıyla dalga geçmek gibi kötü isteklerde bulunur. Öğretmen Emre'yi çağırır, işin aslı ortaya çıkar ve ikisi de suçlu bulunur.</p>
         <p class="soru">Emre olsaydınız Okan'ın teklifini en başta kabul eder miydiniz?</p>
+        <div class="oylama" data-evet="9" data-hayir="13" data-belki="3"></div>
         <audio controls preload="none" src="ses/hafta4.mp3"></audio>
         <details>
           <summary>Hikayenin metnini oku</summary>
@@ -173,60 +207,115 @@
     </article>
   </section>
 
-  <!-- PODCAST: ses dosyasını ses/podcast1.mp3 adıyla koyun; yoksa "yakında" yazısı çıkar -->
-  <section id="podcast" class="podcast">
-    <h2>Podcast</h2>
-    <p class="bolum-aciklama">Kopya, saygı, sorumluluk ve empati gibi okul hayatının içinden ahlaki konuları kendi gözümüzden konuşuyoruz.</p>
-    <article class="hafta" style="--renk: var(--mor)">
-      <div class="hafta-icerik">
+  <!-- BULGULAR -->
+  <section id="bulgular" class="bulgular bolum">
+    <p class="etiket reveal">Bulgular</p>
+    <h2 class="reveal">Ne değişti?</h2>
+    <p class="bolum-aciklama reveal">Deney ve kontrol gruplarına uygulama öncesinde ve sonrasında Adalet Değeri İçselleştirme Ölçeği (Özdemir ve Yel, 2024) uygulandı. Puanlar grup ortalamalarıdır.</p>
+
+    <div class="grafik-izgara">
+      <figure class="grafik reveal" aria-label="Deney grubu: uygulama öncesi 2,99, sonrası 3,28">
+        <figcaption><strong>Deney grubu</strong><span>atölyelere katılan 30 öğrenci</span></figcaption>
+        <div class="cubuk-satir"><span>Önce</span><div class="cubuk"><i style="--d: 2.99"></i></div><b>2,99</b></div>
+        <div class="cubuk-satir vurgu"><span>Sonra</span><div class="cubuk"><i style="--d: 3.28"></i></div><b>3,28</b></div>
+        <p class="grafik-not">Artış istatistiksel olarak anlamlı (p = .001).</p>
+      </figure>
+      <figure class="grafik reveal" aria-label="Kontrol grubu: uygulama öncesi 3,08, sonrası 3,03">
+        <figcaption><strong>Kontrol grubu</strong><span>rutin eğitimine devam eden 30 öğrenci</span></figcaption>
+        <div class="cubuk-satir"><span>Önce</span><div class="cubuk"><i style="--d: 3.08"></i></div><b>3,08</b></div>
+        <div class="cubuk-satir"><span>Sonra</span><div class="cubuk"><i style="--d: 3.03"></i></div><b>3,03</b></div>
+        <p class="grafik-not">Anlamlı bir değişim yok (p = .405).</p>
+      </figure>
+    </div>
+    <p class="not reveal">Uygulama öncesinde iki grup arasında anlamlı fark yoktu (p = .266); uygulama sonrasında deney grubunun puanı kontrol grubundan anlamlı düzeyde yüksekti (p = .004). Çubuklar 2,5 puandan başlatılmıştır.</p>
+
+    <h3 class="ara-baslik reveal">Hikayenin tamamını duyunca fikrini değiştirenler</h3>
+    <div class="degisim-izgara">
+      <div class="degisim reveal"><span class="buyuk"><span class="sayac" data-hedef="7">7</span></span><p><strong>Hafta 1</strong> · Sessiz kalmanın sonucunu görünce 7 öğrenci "kopya çekerim" cevabını "çekmem" olarak değiştirdi.</p></div>
+      <div class="degisim reveal"><span class="buyuk"><span class="sayac" data-hedef="12">12</span>/19</span><p><strong>Hafta 2</strong> · "Yerimi vermem" diyen 19 öğrenciden 12'si, arkadaşının durumunu öğrenince yerini vereceğini söyledi.</p></div>
+      <div class="degisim reveal"><span class="buyuk"><span class="sayac" data-hedef="17">17</span>/30</span><p><strong>Hafta 3</strong> · 17 öğrenci okulunda Doruk gibi zorbalık yapan öğrenciler olduğunu söyledi.</p></div>
+      <div class="degisim reveal"><span class="buyuk"><span class="sayac" data-hedef="7">7</span></span><p><strong>Hafta 4</strong> · Okan'ı "kötü karakter" bulan 7 öğrenci, onun hayatını öğrenince fikrini değiştirdi.</p></div>
+    </div>
+
+    <h3 class="ara-baslik reveal">Öğrencilerle görüşmeler</h3>
+    <p class="bolum-aciklama reveal">Uygulamalardan sonra deney grubundan rastgele seçilen 5 öğrenciyle görüşüldü. Öne çıkanlar:</p>
+    <ul class="tema-liste">
+      <li class="reveal"><b>4 / 5</b> öğrenci projeyi faydalı ya da beğenilir buldu; 1 öğrenci katkı sağlamadığını söyledi.</li>
+      <li class="reveal"><b>Empati</b> en çok geliştiği söylenen değer oldu; öğrenciler olaylara farklı açılardan bakmayı ve önyargıdan kaçınmayı öğrendiklerini anlattı.</li>
+      <li class="reveal"><b>Tiyatro</b> en eğlenceli ve akılda kalıcı bulunan etkinlik oldu.</li>
+      <li class="reveal"><b>3 / 5</b> öğrenci sınıflarında adaletli bir ortam olmadığını düşündüğünü söyledi.</li>
+    </ul>
+  </section>
+
+  <!-- PODCAST -->
+  <section id="podcast" class="podcast bolum">
+    <p class="etiket reveal">Podcast</p>
+    <h2 class="reveal">Kendi gözümüzden</h2>
+    <p class="bolum-aciklama reveal">Kopya, saygı, sorumluluk ve empati gibi okul hayatının içinden ahlaki konuları kendi gözümüzden konuşuyoruz.</p>
+    <article class="podcast-kart reveal">
+      <div class="dalga" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div>
         <p class="hafta-no">Bölüm 1</p>
         <h3>Farklı fikirlere adalet ve saygı</h3>
         <p>Aynı fikirde olmadığımız insanlara karşı da adaletli ve saygılı davranabilir miyiz?</p>
         <audio controls preload="none" src="ses/podcast1.mp3" data-yok="Podcast kaydı yakında eklenecek."></audio>
-        <details>
-          <summary>Bölümün metnini oku</summary>
-          <p>Bölüm metni buraya gelecek.</p>
-        </details>
       </div>
     </article>
   </section>
 
   <!-- ETKİNLİK FOTOĞRAFLARI -->
-  <section id="galeri" class="galeri">
-    <h2>Etkinliklerden kareler</h2>
+  <section id="galeri" class="galeri bolum">
+    <p class="etiket reveal">Etkinlikler</p>
+    <h2 class="reveal">Etkinliklerden kareler</h2>
     <div class="galeri-izgara">
-      <figure class="foto"><img src="img/etkinlik1.webp" alt="Sınıfta öğrenciler sıralarında yazarken bir öğrenci akıllı tahtadaki metni anlatıyor" width="1600" height="1200" loading="lazy"><figcaption>Haftanın hikayesi ve soruları sınıfta akıllı tahtadan paylaşıldı.</figcaption></figure>
-      <figure class="foto"><img src="img/etkinlik2.webp" alt="Bir öğrenci akıllı tahtada 'Kendi lehine olan her şey adil midir?' yazan sunumu gösteriyor" width="1600" height="1200" loading="lazy"><figcaption>"Kendi lehine olan her şey adil midir?" sorusuyla adalet sunumu.</figcaption></figure>
-      <figure class="foto"><img src="img/etkinlik3.webp" alt="Bir öğrenci sırasında soru formunu dolduruyor" width="1500" height="2000" loading="lazy"><figcaption>Hafta 2: öğrenciler Gülin'in hikayesiyle ilgili soruları yanıtladı.</figcaption></figure>
-      <figure class="foto"><img src="img/etkinlik4.webp" alt="Öğrenciler sıralarında Hakikatin Yansıması Projesi soru formunu dolduruyor" width="1500" height="2000" loading="lazy"><figcaption>Proje soru formunun doldurulması.</figcaption></figure>
+      <figure class="foto reveal"><img src="img/etkinlik1.webp" alt="Sınıfta öğrenciler sıralarında yazarken bir öğrenci akıllı tahtadaki metni anlatıyor" width="1600" height="1200" loading="lazy"><figcaption>Haftanın hikayesi ve soruları sınıfta akıllı tahtadan paylaşıldı.</figcaption></figure>
+      <figure class="foto reveal"><img src="img/etkinlik2.webp" alt="Bir öğrenci akıllı tahtada 'Kendi lehine olan her şey adil midir?' yazan sunumu gösteriyor" width="1600" height="1200" loading="lazy"><figcaption>"Kendi lehine olan her şey adil midir?" sorusuyla adalet sunumu.</figcaption></figure>
+      <figure class="foto reveal"><img src="img/etkinlik3.webp" alt="Bir öğrenci sırasında soru formunu dolduruyor" width="1500" height="2000" loading="lazy"><figcaption>Hafta 2: öğrenciler Gülin'in hikayesiyle ilgili soruları yanıtladı.</figcaption></figure>
+      <figure class="foto reveal"><img src="img/etkinlik4.webp" alt="Öğrenciler sıralarında Hakikatin Yansıması Projesi soru formunu dolduruyor" width="1500" height="2000" loading="lazy"><figcaption>Proje soru formunun doldurulması.</figcaption></figure>
     </div>
   </section>
 
   <!-- YAZAR -->
-  <section id="yazar" class="yazar">
+  <section id="yazar" class="yazar bolum reveal">
     <h2>Hikayeleri kim yazdı?</h2>
     <p>Dört hikayenin hepsi, adalet ve ahlak temelli gerçek yaşam problemlerini kendi kurgularıyla birleştiren proje öğrencileri tarafından yazıldı.</p>
   </section>
 
   <!-- KAYNAKÇA -->
-  <section id="kaynakca" class="kaynakca">
-    <h2>Kaynakça</h2>
-    <ul>
-      <li>Milli Eğitim Temel Kanunu. (1973). Kanun No. 1739. <em>Resmi Gazete</em>, 24 Haziran 1973, Sayı 14574.</li>
-      <li>Milli Eğitim Bakanlığı. (2024). <em>Türkiye Yüzyılı Maarif Modeli: Öğretim programları ortak metni.</em> https://tymm.meb.gov.tr/ortak-metin</li>
-      <li>Ülken, H. Z. (2001). <em>Ahlak.</em> İstanbul: Ülken Yayınları. <!-- alıntının sayfa numarasını danışmana sorup ekle --></li>
-      <li>Kant, I. (1797). <em>Ahlak metafiziği</em> (Die Metaphysik der Sitten), Hukuk öğretisi. <!-- kullanılan Türkçe çeviri varsa çevirmen ve yayınevini ekle --></li>
+  <section id="kaynakca" class="kaynakca bolum">
+    <p class="etiket reveal">Kaynakça</p>
+    <h2 class="reveal">Kaynaklar</h2>
+    <ul class="reveal">
+      <li>Aras, G. (2014). İnsan ve toplum: Edebiyat ve değerler eğitimi. <em>Akademik Bakış Uluslararası Hakemli Sosyal Bilimler Dergisi, 44.</em></li>
+      <li>Baki, A., &amp; Gökçek, T. (2012). Karma yöntem araştırmalarına genel bir bakış. <em>Elektronik Sosyal Bilimler Dergisi, 11</em>(42), 1–21.</li>
+      <li>Demir, E., &amp; Haksever, H. İ. (2025). 15. yüzyıl divanlarında bir değer olarak "adalet". <em>Eski Türk Edebiyatı Araştırmaları Dergisi, 8</em>(3), 492–519. https://doi.org/10.58659/estad.1758399</li>
       <li>Demokritos. Fragman 45 (Diels-Kranz, 68 B45).</li>
-      <li>Alıntılar: Daniel Defoe, Mirabeau, Mevlana. <!-- bu üç alıntının kaynağı henüz bulunamadı; Mevlana için kaynak yoksa danışmanın dediği gibi kaldır --></li>
+      <li>Ekşi, H., &amp; Yaşar, H. Y. (2020). Kanıt temelli tarih öğretiminde ahlaki ikilem: Eylem araştırması. <em>Değerler Eğitimi Dergisi, 18</em>(39), 339–375. https://doi.org/10.34234/ded.674957</li>
+      <li>Emiroğlu, Ö. (2016). Geleneksel Türk şiirinde adalet vurgusu. C. Can ve A. Kilimci (Ed.), <em>Sosyal ve beşerî bilimlere küresel yaklaşımlar</em> içinde (ss. 177–187).</li>
+      <li>Erkorkmaz Çoban, Ü., &amp; Gürses, İ. (2023). Lise öğrencilerinde bir değer olarak adalet algısının incelenmesi: Afyonkarahisar örneği. <em>Ondokuz Mayıs Üniversitesi İlahiyat Fakültesi Dergisi, 54</em>, 443–468. https://doi.org/10.17120/omuifd.1263061</li>
+      <li>Kant, I. (1797). <em>Ahlak metafiziği</em> (Die Metaphysik der Sitten), Hukuk öğretisi.</li>
+      <li>Karatay, H. (2011). Karakter eğitiminde edebî eserler kullanımı. <em>Turkish Studies, 6</em>(1), 1439–1454. https://doi.org/10.7827/TurkishStudies.2191</li>
+      <li>Kaymak, B., &amp; Akça, G. (2020). Ahlaki ikilem yaklaşımına dayalı öğretimin öğrencilere adil olma değerinin kazandırılmasındaki etkisi (yedinci sınıf örneği). <em>Journal of Education, Theory and Practical Research, 6</em>(1), 123–135.</li>
+      <li>Milli Eğitim Bakanlığı. (2024). <em>Türkiye Yüzyılı Maarif Modeli: Öğretim programları ortak metni.</em> https://tymm.meb.gov.tr/ortak-metin</li>
+      <li>Milli Eğitim Temel Kanunu, Kanun No. 1739. (1973, 24 Haziran). <em>T.C. Resmî Gazete</em> (Sayı 14574).</li>
+      <li>Özdemir, N., &amp; Yel, S. (2024). Adalet Değeri İçselleştirme Ölçeği (ADİÖ): Geçerlik ve güvenirlik çalışması. <em>Türk Eğitim Bilimleri Dergisi, 22</em>(2), 1172–1195. https://doi.org/10.37217/tebd.1425310</li>
+      <li>Poyraz, H. (2022). Ahlak. <em>Türk Maarif Ansiklopedisi.</em></li>
+      <li>Taştan, M. (2019). Ahlâk ve edebiyat ilişkisi açısından Mehmet Akif Ersoy örneği. <em>Sosyal Bilimler Araştırmaları Dergisi, 14</em>(1), 423–431.</li>
+      <li>Topçu, N. (2019). <em>Ahlak.</em> Dergâh Yayınları.</li>
+      <li>Ülken, H. Z. (2001). <em>Ahlak.</em> Ülken Yayınları.</li>
+      <li>Alıntılar: Daniel Defoe, Mirabeau. <!-- bu iki alıntının kaynağı henüz bulunamadı --></li>
     </ul>
   </section>
 
 </main>
 
 <footer>
-  <p>TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri Yarışması kapsamında hazırlanmıştır.</p>
-  <p>Bu web sitesinin kodlanmasında Claude (Anthropic) yapay zeka aracından yardım alınmıştır.</p>
-  <p><a href="https://www.instagram.com/hakikatin_yansimasi/" target="_blank" rel="noopener">Instagram: @hakikatin_yansimasi</a></p>
+  <div class="footer-ic">
+    <p class="logo"><span class="logo-ayna" aria-hidden="true"></span>Hakikatin Yansıması</p>
+    <p>TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri Yarışması kapsamında hazırlanmıştır.</p>
+    <p>Bu web sitesinin kodlanmasında Claude (Anthropic) yapay zeka aracından yardım alınmıştır.</p>
+    <p><a href="https://www.instagram.com/hakikatin_yansimasi/" target="_blank" rel="noopener">Instagram: @hakikatin_yansimasi</a></p>
+  </div>
 </footer>
 
 <script>
@@ -240,6 +329,133 @@
     });
     ses.load();
   });
+
+  // Kaydırınca beliren öğeler, sayaçlar ve çubuklar
+  var azHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sayacBaslat(el) {
+    var hedef = +el.dataset.hedef, bas = null;
+    if (azHareket) { el.textContent = hedef; return; }
+    function adim(t) {
+      if (!bas) bas = t;
+      var p = Math.min((t - bas) / 1200, 1);
+      el.textContent = Math.round(hedef * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(adim);
+    }
+    requestAnimationFrame(adim);
+  }
+  document.documentElement.classList.add('js');
+  var gozcu = new IntersectionObserver(function (girdiler) {
+    girdiler.forEach(function (g) {
+      if (!g.isIntersecting) return;
+      g.target.classList.add('gorundu');
+      g.target.querySelectorAll('.sayac').forEach(sayacBaslat);
+      gozcu.unobserve(g.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal, .sayilar').forEach(function (el, i) { gozcu.observe(el); });
+
+  // "Sen olsan?" oylaması: tıklayınca sınıftaki gerçek cevaplar görünür
+  document.querySelectorAll(".oylama").forEach(function (kutu) {
+    var veri = { Evet: +kutu.dataset.evet, "Hayır": +kutu.dataset.hayir, Belki: +kutu.dataset.belki };
+    var top = veri.Evet + veri["Hayır"] + veri.Belki;
+    kutu.innerHTML = "<p class=\"oy-baslik\">Sen olsan? Önce sen seç, sonra sınıfın cevabını gör.</p><div class=\"oy-butonlar\"></div><div class=\"oy-sonuc\" hidden></div>";
+    var butonlar = kutu.querySelector(".oy-butonlar"), sonuc = kutu.querySelector(".oy-sonuc");
+    Object.keys(veri).forEach(function (ad) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = ad;
+      b.addEventListener("click", function () {
+        butonlar.querySelectorAll("button").forEach(function (x) { x.disabled = true; x.classList.toggle("secili", x === b); });
+        sonuc.innerHTML = Object.keys(veri).map(function (k) {
+          var y = Math.round(veri[k] / top * 100);
+          return "<div class=\"oy-satir" + (k === ad ? " sen" : "") + "\"><span>" + k + (k === ad ? " · sen" : "") + "</span><div class=\"oy-cubuk\"><i style=\"--y:" + y + "%\"></i></div><b>" + y + "%</b></div>";
+        }).join("") + "<p class=\"oy-not\">Uygulamada " + top + " öğrencinin ilk cevabı. Hikayenin tamamını duyunca bazıları fikrini değiştirdi.</p>";
+        sonuc.hidden = false;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { sonuc.classList.add("acik"); }); });
+      });
+      butonlar.appendChild(b);
+    });
+  });
+
+  // Girişte fareyi takip eden ışık ve kartlarda parlama
+  var giris = document.querySelector(".giris");
+  giris.addEventListener("pointermove", function (e) {
+    var r = giris.getBoundingClientRect();
+    giris.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    giris.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+  document.querySelectorAll(".bilgi-yazi, .yontem-kutu, .tema-liste li, .grafik").forEach(function (k) {
+    k.addEventListener("pointermove", function (e) {
+      var r = k.getBoundingClientRect();
+      k.style.setProperty("--kx", (e.clientX - r.left) + "px");
+      k.style.setProperty("--ky", (e.clientY - r.top) + "px");
+    });
+  });
+
+  // Üstteki okuma çubuğu ve menü gölgesi
+  var cubuk = document.querySelector('.ilerleme'), ust = document.querySelector('.ust');
+  var kutlandi = false;
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement;
+    var oran = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    cubuk.style.transform = 'scaleX(' + oran + ')';
+    ust.classList.toggle('kaydi', h.scrollTop > 40);
+    if (oran > 0.995 && !kutlandi) { kutlandi = true; kutla(); }
+    if (oran < 0.85) kutlandi = false; // yukarı çıkıp tekrar inince yine patlasın
+  }, { passive: true });
+
+  // Sayfanın sonuna gelince: konfeti + çok kısık bir patlama sesi
+  function kutla() {
+    patlamaSesi();
+    if (azHareket) return;
+    var tuval = document.createElement('canvas');
+    tuval.className = 'konfeti';
+    document.body.appendChild(tuval);
+    var c = tuval.getContext('2d'), dpr = window.devicePixelRatio || 1;
+    tuval.width = innerWidth * dpr; tuval.height = innerHeight * dpr; c.scale(dpr, dpr);
+    var renkler = ['#1F9E8F', '#E5A13A', '#5468E0', '#4E8A5C', '#F2B455', '#33C1AE'];
+    var parcalar = [];
+    [0.2, 0.8].forEach(function (x) {
+      for (var i = 0; i < 70; i++) {
+        var aci = -Math.PI / 2 + (Math.random() - 0.5) * 1.3, hiz = 7 + Math.random() * 9;
+        parcalar.push({ x: innerWidth * x, y: innerHeight * 0.95, vx: Math.cos(aci) * hiz, vy: Math.sin(aci) * hiz,
+          w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3,
+          renk: renkler[i % renkler.length] });
+      }
+    });
+    var bas = performance.now();
+    (function ciz(t) {
+      var gecen = t - bas;
+      c.clearRect(0, 0, innerWidth, innerHeight);
+      c.globalAlpha = Math.max(0, 1 - Math.max(0, gecen - 1800) / 900);
+      parcalar.forEach(function (p) {
+        p.vy += 0.22; p.vx *= 0.99; p.vy *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.fillStyle = p.renk;
+        c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2))); c.restore();
+      });
+      if (gecen < 2700) requestAnimationFrame(ciz); else tuval.remove();
+    })(bas);
+  }
+  function patlamaSesi() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var ac = patlamaSesi.ac || (patlamaSesi.ac = new AC());
+      if (ac.state === 'suspended') ac.resume();
+      var n = ac.currentTime, uzunluk = Math.floor(ac.sampleRate * 0.25);
+      var tampon = ac.createBuffer(1, uzunluk, ac.sampleRate), d = tampon.getChannelData(0);
+      for (var i = 0; i < uzunluk; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / uzunluk, 4);
+      var gurultu = ac.createBufferSource(); gurultu.buffer = tampon;
+      var filtre = ac.createBiquadFilter(); filtre.type = 'bandpass'; filtre.frequency.value = 1800; filtre.Q.value = 0.8;
+      var ses = ac.createGain(); ses.gain.setValueAtTime(0.06, n); ses.gain.exponentialRampToValueAtTime(0.001, n + 0.25);
+      gurultu.connect(filtre).connect(ses).connect(ac.destination); gurultu.start(n);
+      var tik = ac.createOscillator(), tikSes = ac.createGain();
+      tik.frequency.setValueAtTime(420, n); tik.frequency.exponentialRampToValueAtTime(90, n + 0.12);
+      tikSes.gain.setValueAtTime(0.05, n); tikSes.gain.exponentialRampToValueAtTime(0.001, n + 0.14);
+      tik.connect(tikSes).connect(ac.destination); tik.start(n); tik.stop(n + 0.15);
+    } catch (e) {}
+  }
+  // Tarayıcılar sesi ancak bir tıklamadan sonra çalmaya izin verir: ilk tıklamada ses motorunu hazırla
+  window.addEventListener('pointerdown', function () {
+    try { var AC = window.AudioContext || window.webkitAudioContext; patlamaSesi.ac = patlamaSesi.ac || new AC(); patlamaSesi.ac.resume(); } catch (e) {}
+  }, { once: true });
 </script>
 </body>
 </html>
