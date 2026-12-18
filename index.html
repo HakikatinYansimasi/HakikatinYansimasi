@@ -443,29 +443,38 @@
       var ac = patlamaSesi.ac || (patlamaSesi.ac = new AC());
       if (ac.state !== 'running') ac.resume();
       if (ac.state !== 'running') return; // ziyaretçi hiç tıklamadıysa tarayıcı sese izin vermez
-      var n = ac.currentTime + 0.01, ana = ac.createGain();
-      ana.gain.value = 0.35; // genel ses seviyesi (kısık)
+      // Konfeti patlatıcı (party popper) sesi: keskin "PAT" + "fışş" + kağıtların hışırtısı
+      var n = ac.currentTime + 0.01, sr = ac.sampleRate, ana = ac.createGain();
+      ana.gain.value = 0.32; // genel ses seviyesi (kısık)
       ana.connect(ac.destination);
-      // 1) "pat": kısa, boğuk patlama
-      var uzunluk = Math.floor(ac.sampleRate * 0.18);
-      var tampon = ac.createBuffer(1, uzunluk, ac.sampleRate), d = tampon.getChannelData(0);
-      for (var i = 0; i < uzunluk; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / uzunluk, 5);
-      var gurultu = ac.createBufferSource(); gurultu.buffer = tampon;
-      var filtre = ac.createBiquadFilter(); filtre.type = 'lowpass'; filtre.frequency.value = 2200;
-      var patSes = ac.createGain(); patSes.gain.setValueAtTime(0.9, n); patSes.gain.exponentialRampToValueAtTime(0.001, n + 0.18);
-      gurultu.connect(filtre).connect(patSes).connect(ana); gurultu.start(n);
-      var tik = ac.createOscillator(), tikSes = ac.createGain();
-      tik.frequency.setValueAtTime(260, n); tik.frequency.exponentialRampToValueAtTime(70, n + 0.1);
-      tikSes.gain.setValueAtTime(0.7, n); tikSes.gain.exponentialRampToValueAtTime(0.001, n + 0.12);
-      tik.connect(tikSes).connect(ana); tik.start(n); tik.stop(n + 0.13);
-      // 2) konfeti şıngırtısı: birkaç kısa, yüksek "tın"
-      [1568, 2093, 1760, 2637, 2349].forEach(function (f, j) {
-        var t = n + 0.06 + j * 0.07 + Math.random() * 0.02;
-        var o = ac.createOscillator(), g = ac.createGain();
-        o.type = 'sine'; o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-        o.connect(g).connect(ana); o.start(t); o.stop(t + 0.24);
+      function gurultu(sure, sekil) { // şekilli beyaz gürültü tamponu
+        var u = Math.floor(sr * sure), b = ac.createBuffer(1, u, sr), d = b.getChannelData(0);
+        for (var i = 0; i < u; i++) d[i] = (Math.random() * 2 - 1) * sekil(i / u);
+        var s = ac.createBufferSource(); s.buffer = b; return s;
+      }
+      // 1) PAT: çok kısa, sert çatlama
+      var pat = gurultu(0.05, function (x) { return Math.pow(1 - x, 6); });
+      var patF = ac.createBiquadFilter(); patF.type = 'highpass'; patF.frequency.value = 700;
+      var patG = ac.createGain(); patG.gain.value = 1.0;
+      pat.connect(patF).connect(patG).connect(ana); pat.start(n);
+      var gum = ac.createOscillator(), gumG = ac.createGain(); // altına hafif bir gövde
+      gum.frequency.setValueAtTime(180, n); gum.frequency.exponentialRampToValueAtTime(55, n + 0.07);
+      gumG.gain.setValueAtTime(0.5, n); gumG.gain.exponentialRampToValueAtTime(0.001, n + 0.09);
+      gum.connect(gumG).connect(ana); gum.start(n); gum.stop(n + 0.1);
+      // 2) FIŞŞ: konfetinin tüpten fırlaması
+      var fis = gurultu(0.4, function (x) { return Math.min(1, x * 25) * Math.pow(1 - x, 2.5); });
+      var fisF = ac.createBiquadFilter(); fisF.type = 'bandpass'; fisF.Q.value = 1.2;
+      fisF.frequency.setValueAtTime(6500, n + 0.01); fisF.frequency.exponentialRampToValueAtTime(1800, n + 0.4);
+      var fisG = ac.createGain(); fisG.gain.value = 0.35;
+      fis.connect(fisF).connect(fisG).connect(ana); fis.start(n + 0.01);
+      // 3) HIŞIRTI: havada uçuşan kağıt parçalarının küçük çıtırtıları
+      var hs = gurultu(0.9, function (x) {
+        var yogunluk = 0.05 * Math.pow(1 - x, 1.5); // zamanla seyrelir
+        return Math.random() < yogunluk ? (0.4 + Math.random() * 0.6) * (1 - x) : 0;
       });
+      var hsF = ac.createBiquadFilter(); hsF.type = 'highpass'; hsF.frequency.value = 3000;
+      var hsG = ac.createGain(); hsG.gain.value = 0.55;
+      hs.connect(hsF).connect(hsG).connect(ana); hs.start(n + 0.06);
     } catch (e) {}
   }
   // Tarayıcılar sesi ancak ziyaretçi bir yere dokunduktan/tıkladıktan sonra çalar: ilk etkileşimde ses motorunu aç
