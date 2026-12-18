@@ -15,6 +15,8 @@ Bu dosya, raporda yapay zekâ kullanımını beyan etmek ve geliştirme sürecin
 | 16 Aralık 2026 | Claude (Anthropic) | Danışmanın sesli notuna göre boş bölümler eklendi: Adalet üzerine (kaynaklı bilgilendirme), hafta hafta süreç, etkinlik fotoğrafları, hikâyelerin yazarı. | İstenen bölümler danışmanımızın notundan. |
 | 17 Aralık 2026 | Claude (Anthropic) | Ekibin hazırladığı kartlardaki metinler siteye işlendi: problem ve amaç, üç bilgilendirme yazısı, Mevlânâ sözü, Hafta 1 hikâyesi, haftalık süreç, kaynakça. | Metinlerin hepsi bizim; Claude sadece siteye yerleştirdi. |
 | 17 Aralık 2026 (akşam) | Claude (Anthropic) | Ekibin yazdığı dört haftalık hikâye özetleri ve "Sen olsaydın?" soruları hikâye kartlarına ve süreç bölümüne eklendi; küçük yazım düzeltmeleri yapıldı. | Hikâyeler ve sorular bizim. |
+| 18 Aralık 2026 | Claude (Anthropic) | Danışmanın WhatsApp notuna göre Hafta 3'ten "deney grubu" ifadesi çıkarıldı. Kaynakçaya Maarif Modeli (2024), Ülken (2001) *Ahlak*, Kant ve Demokritos künyeleri eklendi. | Düzeltme isteği danışmanımızdan. |
+| 18 Aralık 2026 | Claude (Anthropic) | Etkinlik fotoğrafları açıklamalarıyla galeriye eklendi; podcast bölümü (Bölüm 1: Farklı fikirlere adalet ve saygı) ve Instagram bağlantısı eklendi. | Fotoğraflar, podcast konusu ve Instagram hesabı bizim. Veli onayları alındı. |
 
 ## Podcast için notlar
 

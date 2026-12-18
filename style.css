@@ -129,7 +129,7 @@ details p { margin-top: 12px; }
 .bos-yazi, .bos p { color: var(--soluk); font-style: italic; }
 
 /* Bilgilendirme */
-.bilgi, .surec, .galeri, .yazar { border-top: 1px solid var(--cizgi); }
+.bilgi, .surec, .podcast, .galeri, .yazar { border-top: 1px solid var(--cizgi); }
 .bilgi-liste { display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
 .bilgi-yazi { background: var(--kart); border-radius: 16px; padding: 28px; }
 .kaynak { font-size: .95rem; color: var(--soluk); border-top: 1px solid var(--cizgi); padding-top: 10px; margin-bottom: 0; }
