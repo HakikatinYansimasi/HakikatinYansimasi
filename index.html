@@ -437,49 +437,25 @@
       if (gecen < toplam) requestAnimationFrame(ciz); else tuval.remove();
     })(bas);
   }
+  // Konfeti sesi: gerçek konfeti topu kaydı (ses/konfeti.mp3), kısık seste
+  var konfetiSes = new Audio('ses/konfeti.mp3');
+  konfetiSes.preload = 'auto';
+  konfetiSes.volume = 0.35;
   function patlamaSesi() {
     try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      var ac = patlamaSesi.ac || (patlamaSesi.ac = new AC());
-      if (ac.state !== 'running') ac.resume();
-      if (ac.state !== 'running') return; // ziyaretçi hiç tıklamadıysa tarayıcı sese izin vermez
-      // Konfeti patlatıcı (party popper) sesi: keskin "PAT" + "fışş" + kağıtların hışırtısı
-      var n = ac.currentTime + 0.01, sr = ac.sampleRate, ana = ac.createGain();
-      ana.gain.value = 0.32; // genel ses seviyesi (kısık)
-      ana.connect(ac.destination);
-      function gurultu(sure, sekil) { // şekilli beyaz gürültü tamponu
-        var u = Math.floor(sr * sure), b = ac.createBuffer(1, u, sr), d = b.getChannelData(0);
-        for (var i = 0; i < u; i++) d[i] = (Math.random() * 2 - 1) * sekil(i / u);
-        var s = ac.createBufferSource(); s.buffer = b; return s;
-      }
-      // 1) PAT: çok kısa, sert çatlama
-      var pat = gurultu(0.05, function (x) { return Math.pow(1 - x, 6); });
-      var patF = ac.createBiquadFilter(); patF.type = 'highpass'; patF.frequency.value = 700;
-      var patG = ac.createGain(); patG.gain.value = 1.0;
-      pat.connect(patF).connect(patG).connect(ana); pat.start(n);
-      var gum = ac.createOscillator(), gumG = ac.createGain(); // altına hafif bir gövde
-      gum.frequency.setValueAtTime(180, n); gum.frequency.exponentialRampToValueAtTime(55, n + 0.07);
-      gumG.gain.setValueAtTime(0.5, n); gumG.gain.exponentialRampToValueAtTime(0.001, n + 0.09);
-      gum.connect(gumG).connect(ana); gum.start(n); gum.stop(n + 0.1);
-      // 2) FIŞŞ: konfetinin tüpten fırlaması
-      var fis = gurultu(0.4, function (x) { return Math.min(1, x * 25) * Math.pow(1 - x, 2.5); });
-      var fisF = ac.createBiquadFilter(); fisF.type = 'bandpass'; fisF.Q.value = 1.2;
-      fisF.frequency.setValueAtTime(6500, n + 0.01); fisF.frequency.exponentialRampToValueAtTime(1800, n + 0.4);
-      var fisG = ac.createGain(); fisG.gain.value = 0.35;
-      fis.connect(fisF).connect(fisG).connect(ana); fis.start(n + 0.01);
-      // 3) HIŞIRTI: havada uçuşan kağıt parçalarının küçük çıtırtıları
-      var hs = gurultu(0.9, function (x) {
-        var yogunluk = 0.05 * Math.pow(1 - x, 1.5); // zamanla seyrelir
-        return Math.random() < yogunluk ? (0.4 + Math.random() * 0.6) * (1 - x) : 0;
-      });
-      var hsF = ac.createBiquadFilter(); hsF.type = 'highpass'; hsF.frequency.value = 3000;
-      var hsG = ac.createGain(); hsG.gain.value = 0.55;
-      hs.connect(hsF).connect(hsG).connect(ana); hs.start(n + 0.06);
+      konfetiSes.currentTime = 0;
+      var p = konfetiSes.play();
+      if (p && p.catch) p.catch(function () {}); // ziyaretçi hiç tıklamadıysa tarayıcı sese izin vermez
     } catch (e) {}
   }
-  // Tarayıcılar sesi ancak ziyaretçi bir yere dokunduktan/tıkladıktan sonra çalar: ilk etkileşimde ses motorunu aç
+  // Tarayıcılar sesi ancak ziyaretçi sayfaya dokunduktan/tıkladıktan sonra çalar: ilk etkileşimde sesi sessizce hazırla
   function sesiAc() {
-    try { var AC = window.AudioContext || window.webkitAudioContext; patlamaSesi.ac = patlamaSesi.ac || new AC(); patlamaSesi.ac.resume(); } catch (e) {}
+    if (sesiAc.tamam) return;
+    sesiAc.tamam = true;
+    konfetiSes.muted = true;
+    var p = konfetiSes.play();
+    var bitir = function () { konfetiSes.pause(); konfetiSes.currentTime = 0; konfetiSes.muted = false; };
+    if (p && p.then) p.then(bitir, function () { konfetiSes.muted = false; sesiAc.tamam = false; }); else bitir();
   }
   ['pointerdown', 'keydown', 'touchend'].forEach(function (olay) { window.addEventListener(olay, sesiAc, { passive: true }); });
 </script>
