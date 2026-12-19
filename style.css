@@ -289,3 +289,6 @@ html, body { overflow-x: clip; }
 .giris-yazi { position: relative; }
 .konfeti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 200; }
 .ilerleme { transition: filter .3s; }
+
+/* İki podcast bölümü */
+.podcast-kart + .podcast-kart { margin-top: 20px; }
