@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hakikatin Yansıması çalışma kartları</title>
+<meta name="description" content="Hakikatin Yansıması projesi için bilgi kartları ve çoktan seçmeli test. Konu seçilir, kartlar çevrilir, test çözülür, yanlışlar tekrar edilir. Lacivert zemin üzerinde beyaz kartlar. Türkçe flashcard ve quiz sayfası.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E1726">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--m:#0E1726;--m2:#1B2A45;--k:#fff;--yazi:#1B2433;--soluk:#5A6474;--acik:#C9D2E0;--cizgi:#E3E0D8;--t:#17796D;--tz:#5FD0C2;--a:#E5A13A;--kir:#B23A3A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--m);color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.soru{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.2;text-wrap:balance}
+main,header{max-width:720px;margin:0 auto;padding:0 16px}
+header{padding-top:24px}h1{font-size:clamp(1.7rem,6vw,2.4rem);margin:0 0 4px}header p{margin:0;color:var(--acik)}
+main{padding-bottom:64px}
+button{font:inherit;font-weight:600;min-height:44px;border:0;border-radius:12px;padding:10px 16px;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.sekme{display:flex;gap:6px;margin:20px 0 14px;background:var(--m2);padding:5px;border-radius:16px}
+.sekme button{flex:1;background:none;color:var(--acik);padding:10px 6px}.sekme [aria-pressed=true]{background:var(--a);color:var(--m)}
+.konular{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.konular button{background:var(--m2);color:var(--acik);font-weight:500;font-size:.9rem;padding:8px 13px;border-radius:999px}
+.konular [aria-pressed=true]{background:var(--tz);color:var(--m);font-weight:600}
+.durum{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;color:var(--acik);margin:0 0 8px;font-variant-numeric:tabular-nums}
+.cubuk{height:6px;border-radius:9px;background:var(--m2);overflow:hidden;margin-bottom:16px}.cubuk i{display:block;height:100%;background:var(--tz);transition:width .3s}
+.kart{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:300px;text-align:left;background:var(--k);color:var(--yazi);border-radius:20px;padding:26px 22px;font-weight:400}
+.kart small,.kutu small{color:var(--t);font-weight:600;font-size:.86rem;margin-bottom:10px;display:block}
+.soru{font-size:clamp(1.25rem,5vw,1.6rem);margin:0}
+.cevap{font-size:1.15rem;font-weight:600;margin:0 0 12px}.acik{margin:0;color:var(--soluk)}
+.ipucu{margin:18px 0 0;color:var(--soluk);font-size:.9rem}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ana{background:var(--a);color:var(--m)}.ikinci{background:var(--m2);color:#fff}.evet{background:var(--tz);color:var(--m)}
+.kutu{background:var(--k);color:var(--yazi);border-radius:20px;padding:24px 20px}
+.sik{display:block;width:100%;text-align:left;background:#F5F3EE;color:var(--yazi);font-weight:500;margin-top:10px;border:2px solid transparent}
+.sik.d{background:#DDF3EF;border-color:var(--t)}.sik.y{background:#F9E1E1;border-color:var(--kir)}.sik:disabled{opacity:1;cursor:default}
+.sonra{margin-top:16px;padding-top:14px;border-top:1px solid var(--cizgi)}.sonra b{display:block}.sonra p{margin:4px 0 14px}.sonra button{width:100%}
+.buyuk{font-family:Fraunces,serif;font-size:3.4rem;line-height:1;margin:0 0 8px}
+.kutu ul,.kutu ol{padding-left:20px;margin:10px 0}.kutu li{margin:8px 0}
+.yanlis{border-top:1px solid var(--cizgi);padding:12px 0}.yanlis p{margin:2px 0}
+.secim{display:grid;gap:10px;margin-top:16px}
+details{background:var(--k);color:var(--yazi);border-radius:16px;margin-top:10px}summary{cursor:pointer;padding:15px 18px;font-weight:600;min-height:44px}details p{margin:0;padding:0 18px 18px;font-size:1.08rem}
+main h2{font-size:1.4rem;margin:26px 0 6px}main>section>p{color:var(--acik);margin:0 0 6px}
+.kutu.duz{margin-top:12px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Hakikatin Yansıması</h1><p id="alt"></p></header>
+<main>
+<div class="sekme" id="sekme"></div>
+<div class="konular" id="konular"></div>
+<section id="alan" aria-live="polite"></section>
+</main>
+<script>
+const KONULAR={"temel":"Proje","kavram":"Kavramlar ve kaynaklar","yontem":"Yöntem","istatistik":"İstatistik","hikaye":"Hikayeler","bulgu":"Bulgular","benzer":"Benzer çalışmalar","juri":"Jüri soruları"};
+const SORULAR=[
+{"k":"temel","s":"Projenin adı ne?","c":"Hakikatin Yansıması","y":["Kararın Yansıması","Adaletin Aynası","Vicdanın Sesi"],"a":"Alt başlık: Ahlaki durumların farklı perspektiflerden ele alınmasının lise öğrencilerinin adalet temelli ahlaki muhakemesine etkisi."},
+{"k":"temel","s":"Projenin ana alanı ne?","c":"Değerler Eğitimi","y":["Psikoloji","Türk Dili ve Edebiyatı","Sosyoloji"],"a":"Raporda ana alan da tematik alan da Değerler Eğitimi olarak yazıyor. Edebiyat alan değil, araç."},
+{"k":"temel","s":"Proje hangi sorundan yola çıkıyor?","c":"Öğrenciler sınav ve kabul baskısı altında adil olmakta zorlanıyor","y":["Öğrenciler hikaye okumayı bıraktığı için kelime dağarcığı azalıyor","Öğrenciler disiplin kurallarını yeterince bilmediği için ceza alıyor","Öğrenciler sosyal medyada çok vakit geçirdiği için notları düşüyor"],"a":"Bir olayı yargılarken kişinin amacı, koşulları ve söz hakkı göz ardı ediliyor, böylece hakkına girilebiliyor."},
+{"k":"temel","s":"Projenin temel amacı ne?","c":"Farklı perspektiflerden baktırıp en adaletli çözümü buldurmak","y":["Yaratıcı yazma becerisini hikaye yazdırarak geliştirmek","Okuldaki zorbalık olaylarını kurallarla azaltmak","Öğrencilere adalet kavramının tarihini öğretmek"],"a":"Öğrenciler gerçek yaşam problemleriyle yüzleşir; düşünerek, konuşarak ve tartışarak çözümü kendileri bulur."},
+{"k":"temel","s":"Bağımsız değişken (etkisine baktığınız şey) ne?","c":"Hikayelerle yapılan perspektif değiştirme atölyeleri","y":["Öğrencilerin adalet değerini içselleştirme puanı","Öğrencilerin dönem sonu not ortalaması","Öğrencilerin okuduğu lise türü ve sınıf düzeyi"],"a":"Biz uygulamayı değiştirdik: Deney grubu atölyeye katıldı, kontrol grubu katılmadı."},
+{"k":"temel","s":"Bağımlı değişken (ölçtüğünüz şey) ne?","c":"Adalet değerini içselleştirme düzeyi","y":["Atölyelerin kaç hafta sürdüğü","Hikayelerin hangi teknikle anlatıldığı","Öğrencilerin hikaye yazma becerisi"],"a":"Bunu Adalet Değeri İçselleştirme Ölçeği (ADİÖ) ile ölçtük."},
+{"k":"temel","s":"Edebiyat bu projede ne işe yarıyor?","c":"Amaca ulaşmak için kullanılan bir araç","y":["Projenin ölçtüğü asıl beceri","Kontrol grubuna verilen ders","Öğrencilerin not aldığı bir ders"],"a":"Hikaye, soyut olan adalet kavramını somutlaştırıyor."},
+{"k":"temel","s":"Raporun anahtar kelimeleri hangileri?","c":"Ahlak, hikayeler, farklı perspektifler, adalet","y":["Ahlak, zorbalık, tiyatro, sesli kitap, web sitesi","Adalet, empati, disiplin, sınav","Değer, edebiyat, ölçek, podcast"],"a":"Dört anahtar kelime projenin özeti gibi: konu (ahlak, adalet), araç (hikaye), yöntem (perspektif)."},
+{"k":"temel","s":"Maarif Modeli değerler eğitimini hangi çerçevede sunuyor?","c":"Erdem-Değer-Eylem","y":["Bilgi-Beceri-Tutum","Akıl-Kalp-Vicdan","Sevgi-Saygı-Sorumluluk"],"a":"Adalet değeri; eşit, hakkaniyetli, ön yargısız ve ölçülü davranmayı vurgular."},
+{"k":"temel","s":"Projeyi yaygınlaştırmak için ne yaptınız?","c":"Web sitesi kurduk: sesli kitap, hikaye metinleri ve podcast","y":["Hikayeleri kitap olarak bastırıp okullara dağıttık","Diğer okullarda öğretmenlere ve velilere seminerler verdik","Mobil uygulama yapıp mağazalara yükledik"],"a":"Sitede sesli kitap, proje, süreç, podcast, etkinlikler ve kaynakça bölümleri var. Instagram hesabına da bağlanıyor."},
+{"k":"temel","s":"Projenin önerisi özetle ne?","c":"Lise öğrencilerine bildiklerini uygulama fırsatı verilmeli","y":["Lise öğrencilerine daha çok ahlak sınavı yapılmalı","Lisede disiplin cezaları daha ağır hale getirilmeli","Lisede edebiyat dersinin saati iki katına çıkarılmalı"],"a":"Öğrenciler doğruyu teoride biliyor ama işin içine kendi çıkarları girince uygulamakta zorlanıyor. Hikaye bu yüzden iyi bir araç."},
+{"k":"kavram","s":"Ahlak nedir?","c":"Toplumun içselleştirdiği, davranışı belirleyen değerlerin tümü","y":["Devletin yazılı olarak koyduğu ve ceza bağladığı kurallar","Kişinin yalnızca kendi çıkarına göre verdiği kararlar","Okulun öğrencilerden beklediği disiplin kuralları"],"a":"Ahlak 'iyi insan' olmayı tanımlar ve toplumdan topluma değişebilir (Poyraz, 2022)."},
+{"k":"kavram","s":"Adaletin ahlakla ilişkisi ne?","c":"Adalet, ahlaki sorumluluğun hakkaniyetle somutlaşmasıdır","y":["Adalet, ahlaktan tamamen bağımsız hukuki bir kavramdır","Adalet, ahlakın yerini alan daha yeni bir kavramdır","Adalet, herkese her durumda aynı şeyi vermektir"],"a":"Rapor bunu Topçu'ya (2019) dayandırıyor."},
+{"k":"kavram","s":"Ahlaki muhakeme ne demek?","c":"Bir durumda neyin doğru olduğuna gerekçe göstererek karar vermek","y":["Bir durumda çoğunluğun verdiği karara hemen uymak","Bir suçun kanundaki cezasını ezbere bilmek","Bir durumda hiç düşünmeden ilk akla gelen duyguya göre davranmak"],"a":"Bu yüzden her soruda 'neden?' diye gerekçe istedik. Karar kadar gerekçe de önemli."},
+{"k":"kavram","s":"Perspektif alma ne demek?","c":"Olaya başka birinin koşulları ve gözünden bakabilmek","y":["Karşıdaki kişinin yaptığı her şeyi haklı bulmak","Olayı kendi deneyimine göre hızlıca yargılamak","Olayda hiç taraf tutmadan sessiz kalmak"],"a":"Anlamak, onaylamak değildir. Doruk'u anlarız ama zorbalığı onaylamayız."},
+{"k":"kavram","s":"Ahlaki ikilem ne demek?","c":"İki değerin çatıştığı, kolay bir doğrusu olmayan durum","y":["Doğrusu herkesçe bilinen, basit bir kural ihlali","İki kişinin aynı konuda aynı fikirde olması","Cezası kanunda açıkça yazılı olan bir suç"],"a":"Örnek: Ahmet'te arkadaşına acımak ile dürüst olmak çatışıyor."},
+{"k":"kavram","s":"Eşitlik ile adalet arasındaki fark ne?","c":"Eşitlik aynısını, adalet hak edileni ve gerekeni vermektir","y":["Eşitlik hukukta, adalet yalnızca okulda geçerlidir","Eşitlik hak edileni, adalet herkese aynısını vermektir","İkisi aynı anlamdadır, aralarında fark yoktur"],"a":"2. hafta hikayesi tam bunu tartıştırıyor: Ferit'in ihtiyacı Gülin'inkinden farklı."},
+{"k":"kavram","s":"İçselleştirme ne demek?","c":"Değeri dışarıdan zorlanmadan kendi değerin yapmak","y":["Değerin tanımını sınav için ezberlemek","Değere yalnızca ceza korkusuyla uymak","Değeri başkalarına öğretmekle görevli olmak"],"a":"Ölçeğin adı da buradan geliyor: Adalet Değeri İçselleştirme Ölçeği."},
+{"k":"kavram","s":"Rapora göre karakteri en çok ne şekillendirir?","c":"Çevre, aile ve okul","y":["Doğuştan gelen özellikler","Ekonomik durum","Okunan bölüm ve meslek"],"a":"Karatay (2011): Birey örnek aldığı kişileri taklit eder, bu yüzden verilen eğitim belirleyicidir."},
+{"k":"kavram","s":"Aras (2014) edebiyat için ne diyor?","c":"Değerleri gerçek hayatın parçası yapıp öğrenmeye açar","y":["Değer öğretiminde yalnızca ilkokulda işe yarar","Değerleri değil yalnızca dil becerisini geliştirir","Değerleri öğretmekte aileden daha etkisizdir"],"a":"Aras aynı zamanda insanların kendi çıkarına odaklanıp değerlerden uzaklaştığını da anlatıyor."},
+{"k":"kavram","s":"Mehmet Akif'in edebiyat görüşü hangi kaynakla anlatılıyor?","c":"Taştan (2019)","y":["Poyraz (2022)","Karatay (2011)","Emiroğlu (2016)"],"a":"Akif'e göre edebiyat iyi ellerde milleti ahlaken yükseltir, kötü ellerde felakete yol açabilir."},
+{"k":"kavram","s":"Emiroğlu (2016) edebiyatta adaleti nasıl anlatıyor?","c":"İyilerin kazandığı, kötülerin yerildiği bir dünya kurulur","y":["Adalet yalnızca mahkeme sahneleriyle anlatılabilir","Kötülerin kazandığı, iyilerin yenildiği bir dünya kurulur","Adalet edebiyatta işlenmesi zor, nadir bir konudur"],"a":"Destan ve masaldan bugüne edebiyatın uyarma, sorgulama ve düzeltme işlevi var."},
+{"k":"kavram","s":"Demir ve Haksever (2025) neyi incelemiş?","c":"15. yüzyıl divanlarında adalet değerini","y":["Lise öğrencilerinin adalet metaforlarını","Tarih dersinde ahlaki ikilem kullanımını","Karakter eğitiminde edebi eserleri"],"a":"Adaleti, toplum düzeni için gerekli ahlaki bir görev olarak anlatıyorlar."},
+{"k":"kavram","s":"Milli Eğitim Temel Kanunu projede neden geçiyor?","c":"Ahlak yönünden dengeli birey yetiştirmeyi amaç sayıyor","y":["Okullarda her hafta hikaye okutmayı zorunlu tutuyor","Kopya çekmenin cezasını tanımlıyor","Araştırma projelerinin yöntemini belirliyor"],"a":"1739 sayılı kanun, 1973, madde 2. Projenin yasal dayanağı gibi düşün."},
+{"k":"kavram","s":"'Ahlak' adlı eseri kaynakçada olan iki yazar kim?","c":"Nurettin Topçu ve Hilmi Ziya Ülken","y":["Mehmet Akif Ersoy ve Halit Karatay","Lawrence Kohlberg ve Jean Piaget","Hakan Poyraz ve Mehmet Taştan"],"a":"Topçu (2019) Dergah Yayınları, Ülken (2001) Ülken Yayınları. Soyadına dikkat: Ülken."},
+{"k":"kavram","s":"Kohlberg kimdir, projeyle ilgisi ne?","c":"Ahlak gelişimini ikilem öyküleriyle inceleyen psikolog","y":["Adalet içselleştirme ölçeğini geliştiren araştırmacı","Karma yöntemi ilk kullanan eğitim bilimci","Hikayelerimizi yazarken örnek aldığımız romancı"],"a":"Kohlberg ahlak gelişimini üç düzey, altı evrede anlatır ve karardan çok gerekçeye bakar. Biz de gerekçe istedik ama öyküleri ondan almadık."},
+{"k":"yontem","s":"Hangi araştırma yöntemini kullandınız?","c":"Karma yöntem","y":["Yalnızca nicel yöntem","Yalnızca nitel yöntem","Tarama yöntemi"],"a":"Karma yöntem, nicel ve nitel verinin birlikte toplanıp değerlendirilmesidir (Baki ve Gökçek, 2012)."},
+{"k":"yontem","s":"Neden karma yöntem seçtiniz?","c":"Sayı değişimi, sözler değişimin nedenini gösterdiği için","y":["Tek yöntemle daha uzun süreceği için","Ölçek bulamadığımız ve veri eksik kaldığı için","Karma yöntem yarışma kurallarında zorunlu tutulduğu için"],"a":"Ölçek 'değişti mi?' sorusunu, gerekçeler ve röportaj 'neden değişti?' sorusunu yanıtlıyor."},
+{"k":"yontem","s":"Araştırmanın deseni ne?","c":"Ön test, son test, kontrol gruplu yarı deneysel desen","y":["Kontrol grupsuz, tek ölçümlü tarama deseni","Öğrencileri uzun yıllar izleyen boylamsal desen","Tek öğrenciyi derinlemesine inceleyen durum deseni"],"a":"Bu kalıbı aynen ezberle, jüri büyük ihtimalle sorar."},
+{"k":"yontem","s":"Yarı deneysel ile tam deneysel arasındaki fark ne?","c":"Yarı deneyselde kişiler gruplara rastgele atanmaz","y":["Yarı deneyselde kontrol grubu hiç olmaz","Yarı deneyselde ön test yapılmaz, son test yapılır","Yarı deneyselde deney yarıda bırakılır"],"a":"Okullarda hazır sınıflarla çalışıldığı için yarı deneysel desen yaygındır."},
+{"k":"yontem","s":"Kontrol grubu neden var?","c":"Değişimin atölyeden kaynaklandığını görebilmek için","y":["Deney grubu hastalanırsa yerine geçmesi için","Soruları önce onlarda deneyip düzeltmek için","Hikayeleri değerlendirip puan vermeleri için"],"a":"Kontrol grubu olmasa 'zaten zamanla değişeceklerdi' denebilirdi."},
+{"k":"yontem","s":"Kontrol grubu dört hafta boyunca ne yaptı?","c":"Rutin eğitimine devam etti","y":["Aynı hikayeleri evde kendisi okudu","Yalnızca tiyatro oyununu izledi","Hikayelerin podcast'ini dinledi"],"a":"Kontrol grubuna yalnızca ön test ve son test uygulandı."},
+{"k":"yontem","s":"Uygulama kaç hafta sürdü?","c":"4 hafta","y":["2 hafta","6 hafta","10 hafta"],"a":"Her haftaya bir hikaye düşüyor."},
+{"k":"yontem","s":"Nicel veriyi hangi araçla topladınız?","c":"Adalet Değeri İçselleştirme Ölçeği (ADİÖ)","y":["Kohlberg'in Ahlaki Yargı Görüşmesi","Okul öncesi değerler ölçeği","Adalet algısı metafor formu"],"a":"Özdemir ve Yel (2024) geliştirdi. Ön testte de son testte de aynı ölçeği kullandık."},
+{"k":"yontem","s":"ADİÖ kaç maddeden oluşuyor?","c":"22 madde","y":["12 madde","35 madde","48 madde"],"a":"35 maddeyle başlamış, analizlerden sonra 22 maddeye inmiş (Özdemir ve Yel, 2024)."},
+{"k":"yontem","s":"ADİÖ'nün üç alt boyutu hangileri?","c":"Adaletli davranma eğilimi, adalet bilinci, adalet duygusu","y":["Eşitlik, hakkaniyet ve ölçülülük","Bilgi düzeyi, beceri düzeyi ve tutum düzeyi","Ailede adalet, okulda adalet ve toplum içinde adalet"],"a":"Sırasıyla 10, 6 ve 6 madde. Toplam 22."},
+{"k":"yontem","s":"ADİÖ nasıl puanlanıyor?","c":"5'li Likert: Hiç katılmıyorumdan tamamen katılıyoruma","y":["Doğru yanlış: Her doğru cevap bir puan","10'luk puanlama: Öğretmenin sınıftaki gözlemine göre","3'lü derecelendirme: Zayıf, orta, iyi"],"a":"Toplam puan 22 ile 110 arasında. Yüksek puan, adaletin daha çok içselleştirildiğini gösterir."},
+{"k":"yontem","s":"Ölçekte ters madde ne demek, ADİÖ'de kaç tane var?","c":"Olumsuz yazıldığı için ters puanlanan madde, 9 tane","y":["Yanlış basıldığı için iptal edilen madde, 3 tane","Yalnızca kontrol grubuna sorulan madde, 6 tane","Cevabı serbest metin olarak yazılan madde, 5 tane"],"a":"Okumadan hep aynı şıkkı işaretleyenleri de fark ettirir."},
+{"k":"yontem","s":"ADİÖ'nün Cronbach alfa değeri 0,85. Bu neyi gösterir?","c":"Ölçeğin iç tutarlılığı yüksek, yani güvenilir","y":["Öğrencilerin yüzde 85'i soruları doğru yaptı","Ölçeğin sonuçları yüzde 85 oranında değişken","Ölçek 85 öğrenci üzerinde geliştirildi"],"a":"Genelde 0,70 ve üstü yeterli kabul edilir."},
+{"k":"yontem","s":"ADİÖ kimler için geliştirilmiş?","c":"Lise 9, 10 ve 11. sınıf öğrencileri","y":["İlkokul 3 ve 4. sınıf öğrencileri","Ortaokul 7 ve 8. sınıf öğrencileri","Üniversite öğrencileri ve öğretmenler"],"a":"Bu yüzden bizim yaş grubumuza uygun. Geliştirilirken 272 öğrenciyle çalışılmış."},
+{"k":"yontem","s":"Nitel veriyi nasıl topladınız?","c":"Hikaye sonlarındaki gerekçeli sorular ve röportajlarla","y":["Öğretmenlerin doldurduğu not çizelgeleriyle","Sınıfa yerleştirilen kameraların görüntü kayıtlarıyla","Velilere gönderilen anket formlarıyla"],"a":"Hikaye soruları yapılandırılmış, röportaj soruları yarı yapılandırılmıştı."},
+{"k":"yontem","s":"Yarı yapılandırılmış görüşme ne demek?","c":"Sorular önceden hazır, ama akışa göre ek soru sorulabiliyor","y":["Hiç soru hazırlanmıyor, sohbet tamamen serbest gidiyor","Sorular yazılı veriliyor, kişi yalnızca şık işaretliyor","Görüşmenin yalnızca ilk yarısı kaydedilip inceleniyor"],"a":"Röportajda dört temel soru vardı: beğeni, en etkili hikaye, sınıfta adalet, gelişen değer."},
+{"k":"yontem","s":"Röportajlardaki 'kod' ve 'tema' ne?","c":"Kod tek tek ifadeler, tema benzer kodların ortak başlığı","y":["Kod öğrencinin adı, tema öğrencinin sınıfı","Kod bilgisayar programı, tema sitenin rengi","Kod sorunun sıra numarası, tema o soruya verilen cevap"],"a":"Örnek: 'Empati' bir kod, 'Gelişen değer ve beceriler' bir tema."},
+{"k":"yontem","s":"Hikayeleri neden bölüm bölüm okudunuz?","c":"İlk karar ile koşulları öğrenince verilen kararı karşılaştırmak için","y":["Ders saati yetmediği için hikayeyi haftalara yaymak zorunda kaldığımızdan","Öğrencilerin hikayenin sonunu kendilerinin yazmasını istediğimiz için","Kontrol grubuna hikayenin yalnızca ilk bölümünü okuttuğumuz için"],"a":"Projenin kalbi bu: önce yargıla, sonra karakterin perspektifini gör, sonra yeniden düşün."},
+{"k":"yontem","s":"Bölüm aralarında öğrenciler neden konuşturulmadı?","c":"Birbirlerinin cevabını etkilememeleri için","y":["Atölye süresini kısaltmak için","Hikayenin sonunu tahmin etmesinler diye","Öğretmen öyle istediği için"],"a":"Tartışma, kağıtlar toplandıktan sonra yapıldı."},
+{"k":"yontem","s":"Hangi anlatım tekniklerini kullandınız?","c":"Yaratıcı drama, rol oynama, tiyatro ve tartışma","y":["Test çözme, ezber, sunum ve ödev verme","Deney yapma, gözlem, ölçüm ve modelleme","Bilgi yarışması, münazara, afiş ve şiir yazma"],"a":"3. hafta tiyatro, 4. hafta yazar atölyesi vardı."},
+{"k":"yontem","s":"Literatür taraması hangi aylarda yapıldı?","c":"Nisan ile Ağustos arası","y":["Eylül ile Kasım arası","Ocak ile Mart arası","Kasım ile Ocak arası"],"a":"Eylülden itibaren öykü yazımı ve hazırlık, Ekim ve Kasım'da uygulama."},
+{"k":"yontem","s":"Atölye uygulamaları hangi aylarda yapıldı?","c":"Ekim ve Kasım","y":["Nisan ve Mayıs","Haziran ve Temmuz","Aralık ve Ocak"],"a":"Web sitesi ve sosyal medya Aralık ve Ocak'ta."},
+{"k":"istatistik","s":"t testi ne işe yarar?","c":"İki ortalama arasındaki farkın anlamlı olup olmadığını gösterir","y":["İki değişkenin birbirine neden olduğunu kesin olarak kanıtlar","Ölçeğin kaç sorudan oluşması gerektiğini hesaplar","Öğrencilerin yazılı cevaplarını temalara ayırır"],"a":"Biz iki ortalamayı karşılaştırdık: deney ile kontrol, ön test ile son test."},
+{"k":"istatistik","s":"Bağımsız gruplar t testi ne zaman kullanılır?","c":"İki farklı grubu karşılaştırırken","y":["Aynı grubun iki ölçümünü karşılaştırırken","Üç veya daha çok grubu karşılaştırırken","Yazılı cevapları kodlarken"],"a":"Projede: deney ile kontrol grubunu karşılaştırırken."},
+{"k":"istatistik","s":"Bağımlı gruplar t testi ne zaman kullanılır?","c":"Aynı grubun önceki ve sonraki ölçümünü karşılaştırırken","y":["Birbirinden farklı iki grubun tek ölçümünü karşılaştırırken","Üç farklı sınıfın son testlerini aynı anda karşılaştırırken","Bir grubun ortalamasını ülke ortalamasıyla karşılaştırırken"],"a":"Projede: deney grubunun ön testi ile son testini karşılaştırırken."},
+{"k":"istatistik","s":"p < ,05 ne anlama gelir?","c":"Fark yokken böyle bir sonucun çıkma olasılığı yüzde 5'ten az","y":["Öğrencilerin yüzde 5'inden azı fikrini değiştirmiş","Bulunan sonucun yanlış olma ihtimali tam olarak yüzde 95","Deney grubunun puanı yüzde 5'ten az artmış"],"a":"Kısaca 'fark istatistiksel olarak anlamlı' deriz. p küçükse fark büyüktür demek değildir."},
+{"k":"istatistik","s":"p > ,05 çıkarsa ne deriz?","c":"Anlamlı bir fark bulunamadı","y":["Gruplar kesinlikle birbirinin aynısı","Araştırma başarısız oldu","Fark çok büyük ve önemli"],"a":"'Fark yok' yerine 'anlamlı fark bulunmadı' demek daha doğru."},
+{"k":"istatistik","s":"Tablodaki 'ss' neyi gösterir?","c":"Standart sapma: puanların ortalamadan ne kadar dağıldığını","y":["Soru sayısı: ölçekte kaç madde bulunduğunu","Serbestlik derecesi: kaç değerin serbest değiştiğini","Son sınav: öğrencilerin en son aldığı puanı"],"a":"Küçük ss, öğrencilerin puanlarının birbirine yakın olduğunu gösterir."},
+{"k":"istatistik","s":"Tablodaki 'sd' neyi gösterir?","c":"Serbestlik derecesi","y":["Standart sapma","Son değer","Sınıf düzeyi"],"a":"Türkçe tablolarda ss standart sapma, sd serbestlik derecesidir. Karıştırma!"},
+{"k":"istatistik","s":"Verileri hangi programla değerlendirdiniz?","c":"SPSS","y":["Excel","MAXQDA","MATLAB"],"a":"SPSS, sosyal bilimlerde çok kullanılan bir istatistik programı."},
+{"k":"hikaye","s":"1. haftanın başlığı ne?","c":"Başarı için neleri göze alırsın?","y":["Herkese eşit ve adil davranır mısın?","Aynanın İki Yüzü","Hayat herkes için adil mi?"],"a":"Kahramanlar: Ayça ve Ahmet. Konu: kopya."},
+{"k":"hikaye","s":"2. haftanın başlığı ne?","c":"Herkese eşit ve adil davranır mısın?","y":["Hayat herkes için adil mi?","Başarı için neleri göze alırsın?","Aynanın İki Yüzü"],"a":"Kahramanlar: Gülin ve Ferit. Konu: sıra değiştirme."},
+{"k":"hikaye","s":"3. haftanın başlığı ne?","c":"Aynanın İki Yüzü","y":["Hayat herkes için adil mi?","Başarı için neleri göze alırsın?","Herkese eşit ve adil davranır mısın?"],"a":"Kahraman: Doruk. Konu: zorbalık. Tiyatro olarak sahnelendi."},
+{"k":"hikaye","s":"4. haftanın başlığı ne?","c":"Hayat herkes için adil mi?","y":["Aynanın İki Yüzü","Herkese eşit ve adil davranır mısın?","Başarı için neleri göze alırsın?"],"a":"Kahramanlar: Emre ve Okan. Konu: şartlı ödev."},
+{"k":"hikaye","s":"Ahmet, Ayça'nın kopyasını neden söylemiyor?","c":"Ayça'ya üzüldüğü için","y":["Ayça'dan korktuğu için","Kendisi de kopya çektiği için","Öğretmene güvenmediği için"],"a":"Ahmet maddi zorluk içinde, çalışkan ve doktor olmak isteyen bir öğrenci."},
+{"k":"hikaye","s":"Sessiz kalmak Ahmet'e neye mal oluyor?","c":"Okul birinciliğini 0,25 puanla kaçırıyor","y":["Kopya çekti sanılıp disipline gidiyor","Bursunu kaybedip okulu bırakıyor","Ayça ile arkadaşlığı tamamen bitiyor"],"a":"Birincilik kontenjanını Zeynep alıyor. Ahmet daha uzak bir üniversiteye gidip zorlanıyor."},
+{"k":"hikaye","s":"Hikayenin sonunda Ayça'ya ne oluyor?","c":"Kopyaya alışıyor ve üniversiteyi kazanamıyor","y":["Okul birincisi olup istediği bölüme giriyor","Pişman olup her şeyi öğretmene anlatıyor","Kopyada yakalanıp okuldan ayrılıyor"],"a":"Mesaj: Haksız başarı sonunda çekeni de vuruyor."},
+{"k":"hikaye","s":"Gülin yerini neden vermek istemiyor?","c":"Arka sıra onun özgür alanı, iki yıldır orada oturuyor","y":["Ferit onunla daha önce kavga ettiği için kızgın","Gözleri uzağı iyi görmediği için arkada oturmalı","Öğretmen ona orayı ödül olarak verdiği için"],"a":"Arkadan herkesi izliyor ve öğretmenden uzakta kalabiliyor."},
+{"k":"hikaye","s":"Ferit'in arka sırayı istemesi neden bu kadar önemli?","c":"Şiddet görmüş, hep susmuş; ilk kez bir isteğini söylüyor","y":["Arkada oturursa daha rahat kopya çekebileceğini düşünüyor","Gülin'i kıskandığı için onun yerini almak istiyor","Boyu uzadığı için arkadaşlarının görüşünü kapatıyor"],"a":"Arkadaşları ona 'hayalet' diyor. Bir ay önce terapiye başlamış."},
+{"k":"hikaye","s":"Doruk'un hikayesindeki 'şişko fil' neyi anlatıyor?","c":"Göğsüne oturan sıkışmayı ve nefes alamadığı panik anlarını","y":["Okulda ona zorbalık yapan üst sınıftaki iri öğrenciyi","Her gece geç saatlere kadar oynadığı bilgisayar oyununu","Arkadaşlarının ona taktığı ve onu kızdıran lakabı"],"a":"Kimseye söylemiyor. Öğretmenine içini döktüğü gün fil son kez geliyor."},
+{"k":"hikaye","s":"Doruk neden zorbalık yapıyor?","c":"Yalnız ve ilgisiz kalmış, kendisi de zorbalık görmüş","y":["Öğretmenleri onu sınıf başkanı yaptığı için güç gösteriyor","Arkadaşlarıyla girdiği bir iddiayı kazanmaya çalışıyor","Derslerde çok başarılı olduğu için herkesi küçümsüyor"],"a":"Nedenini anlamak zorbalığı haklı çıkarmaz, ama çözümün yolunu gösterir."},
+{"k":"hikaye","s":"Doruk'un hayatını kim değiştiriyor?","c":"Okula yeni gelen edebiyat öğretmeni","y":["Okulun rehberlik servisindeki uzman","Sınıfa yeni gelen bir arkadaşı","Oyunda tanıştığı bir takım arkadaşı"],"a":"Kızmak yerine 'Nasılsın, oğlum?' diye soruyor. Doruk da büyüyünce edebiyat öğretmeni oluyor."},
+{"k":"hikaye","s":"Oyundan sonra hikaye neden baştan sona bir kez daha okundu?","c":"Sahnede iç konuşmalar ve ayrıntılar verilemediği için","y":["Öğrencilerin çoğu oyunun olduğu gün okula gelmediği için","Oyunun ikinci sahnesi süre yetmediği için oynanmadığından","Kontrol grubunun da hikayeyi dinlemesi gerektiği için"],"a":"Bunu öğrenciler istedi."},
+{"k":"hikaye","s":"Okan ödevini Emre'ye hangi şartla veriyor?","c":"Bir gün boyunca her istediğini yapması şartıyla","y":["Bir hafta boyunca harçlığını vermesi şartıyla","Sonraki bütün ödevlerini yapması şartıyla","Sınavda ona kopya vermesi şartıyla"],"a":"İstek önceden söylenmiyor. Sonra Emre'den derste hocayla dalga geçmesini istiyor."},
+{"k":"hikaye","s":"Okan'ın görünmeyen tarafı ne?","c":"Annesi terk etmiş, babası ilgisiz, babaannesi büyütmüş","y":["Zengin bir ailede her istediği yapılarak büyütülmüş","Aslında ödevlerini hep başkasına yaptırıyormuş","Okulu bırakıp gizlice bir işte çalışıyormuş"],"a":"Ailesinin kıymetini bilmeyen arkadaşlarına öfke duyuyor."},
+{"k":"hikaye","s":"Emre'nin sorunu ne?","c":"Aşırı korunuyor ve bunaldığı için sınırlarını zorluyor","y":["Ailesi onunla hiç ilgilenmiyor ve evde yalnız kalıyor","Maddi durumu kötü olduğu için ders çalışamıyor","Okula yeni geldiği için hiç arkadaşı bulunmuyor"],"a":"Hikayenin iki tarafı da aynı cümleyle bitiyor: Hayat ona adil davranmıyor."},
+{"k":"hikaye","s":"4. haftayı diğerlerinden ayıran ne?","c":"Okula davet edilen bir yazar da atölye yaptı","y":["Hikaye tiyatro oyunu olarak sahnelendi","Kontrol grubu da atölyeye katıldı","Hikayeyi öğrenciler evde kendileri okudu"],"a":"Yazar, hikayedeki paradoksları kendi romanından örneklerle öğrencilerle tartıştı."},
+{"k":"hikaye","s":"Dört hikayeyi kim yazdı?","c":"Proje öğrencileri","y":["Davet edilen yazar","Edebiyat öğretmenleri","Kohlberg'den uyarlandı"],"a":"Okulda gözlemlenen gerçek sorunlardan esinlenildi, karakterler kurgu."},
+{"k":"benzer","s":"Kaç benzer araştırma projesi bulundu?","c":"3","y":["1","5","8"],"a":"Kaymak ve Akça (2020), Ekşi ve Yaşar (2020), Erkorkmaz Çoban ve Gürses (2023)."},
+{"k":"benzer","s":"Kaymak ve Akça (2020) ne yaptı?","c":"Yedinci sınıflara Kohlberg öykülerini yarım bırakıp tamamlattı","y":["Lise öğrencilerinin adalet metaforlarını toplayıp sınıflandırdı","Tarih dersinde ses kaydı ve gözlemle ikilemleri inceledi","Lise öğrencileri için adalet içselleştirme ölçeği geliştirdi"],"a":"48 ortaokul öğrencisi. Sonuç: İkilem temelli öğretim adil olma değerine katkı sağlıyor. Bize en yakın çalışma."},
+{"k":"benzer","s":"Ekşi ve Yaşar (2020) ne yaptı?","c":"Tarih dersinde ahlaki ikilemleri eylem araştırmasıyla inceledi","y":["Yedinci sınıflara yarım bırakılmış öyküleri tamamlattı","Divan şiirinde adalet kavramının nasıl işlendiğini inceledi","Lise öğrencilerinin adalet metaforlarını toplayıp inceledi"],"a":"10 öğrenci; kardeş katli ve Haçlı Seferleri gibi konular. Bizden farkı: gözleme dayalı ve az kişiyle."},
+{"k":"benzer","s":"Erkorkmaz Çoban ve Gürses (2023) ne yaptı?","c":"Lise öğrencilerinin adalet algısını metaforlarla inceledi","y":["Yedinci sınıflara ahlaki ikilem öyküleri tamamlattı","Tarih dersinde öğrencilerin mimiklerini gözlemledi","Edebi eserlerle karakter eğitimini araştırdı"],"a":"268 öğrenci, 125 farklı metafor. Algıyı betimliyor; biz ise bir uygulamanın etkisini ölçüyoruz."},
+{"k":"benzer","s":"Projenizin en büyük farkı ne?","c":"Hikayeleri biz yazdık, ilk ve son kararın gerekçelerini karşılaştırdık","y":["En çok öğrenciyle çalışan ve en uzun süren araştırma bizimki","Kohlberg'in öykülerini lise düzeyine uyarlayan ilk proje bizimki","Yalnızca sayısal veriye dayanan tek ahlak araştırması bizimki"],"a":"Üç kelimeyle: kendi hikayemiz, perspektif, gerekçe."},
+{"k":"benzer","s":"Kaymak ve Akça ile ortak yanınız ne?","c":"İkisinde de öykü araç olarak kullanılıyor","y":["İkisinde de aynı ölçek kullanılıyor","İkisinde de lise öğrencileriyle çalışılıyor","İkisinde de öyküleri öğrenciler yazıyor"],"a":"Fark: Onlar hazır öyküyü yarım bıraktı, biz kendi öykümüzü perspektif perspektif açtık."}
+];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let bilinen={};try{bilinen=JSON.parse(localStorage.getItem('hy-bilinen'))||{}}catch(_){}
+const sakla=()=>{try{localStorage.setItem('hy-bilinen',JSON.stringify(bilinen))}catch(_){}};
+const konusma=$('konusma');
+const sekmeler=[['kart','Kartlar'],['test','Test']];if(konusma)sekmeler.push(['konusma','Konuşma']);
+let sekme='kart',konu='hepsi',sira=[],acik=false,test=null;
+const testli=SORULAR.filter(x=>x.y).length;
+$('alt').textContent=SORULAR.length+' bilgi kartı, '+testli+' test sorusu';
+const havuz=()=>SORULAR.filter(x=>(konu==='hepsi'||x.k===konu)&&(sekme!=='test'||x.y));
+
+function ust(){
+  $('sekme').innerHTML=sekmeler.map(([i,a])=>`<button data-sekme="${i}" aria-pressed="${sekme===i}">${a}</button>`).join('');
+  const k=['hepsi',...Object.keys(KONULAR)].filter(i=>i==='hepsi'||SORULAR.some(x=>x.k===i&&(sekme!=='test'||x.y)));
+  $('konular').innerHTML=k.map(i=>`<button data-konu="${i}" aria-pressed="${konu===i}">${i==='hepsi'?'Hepsi':KONULAR[i]}</button>`).join('');
+  $('konular').hidden=sekme==='konusma';$('alan').hidden=sekme==='konusma';if(konusma)konusma.hidden=sekme!=='konusma';
+}
+function basla(){
+  if(sekme==='test'&&!havuz().length)konu='hepsi';
+  ust();acik=false;test=null;
+  if(sekme==='kart'){sira=kar(havuz().filter(x=>!bilinen[x.s]));kart()}
+  if(sekme==='test')testSec();
+}
+function kart(){
+  const h=havuz(),b=h.filter(x=>bilinen[x.s]).length;
+  const bas=`<div class="durum"><span>${b} / ${h.length} öğrenildi</span><span>${sira.length} kart kaldı</span></div><div class="cubuk"><i style="width:${b/h.length*100}%"></i></div>`;
+  if(!sira.length){$('alan').innerHTML=bas+`<div class="kutu"><p class="soru">Bu konu tamam!</p><p>Şimdi testle dene ya da kartları baştan çalış.</p><div class="iki"><button class="ana" data-is="teste">Teste geç</button><button class="ikinci" data-is="sifirla">Baştan çalış</button></div></div>`;return}
+  const x=sira[0];
+  $('alan').innerHTML=bas+(acik
+   ?`<button class="kart" data-is="cevir"><small>${e(x.s)}</small><span class="cevap">${e(x.c)}</span><span class="acik">${e(x.a)}</span></button><div class="iki"><button class="ikinci" data-is="tekrar">Tekrar sor</button><button class="evet" data-is="bildim">Biliyorum</button></div>`
+   :`<button class="kart" data-is="cevir"><small>${KONULAR[x.k]}</small><span class="soru">${e(x.s)}</span><span class="ipucu">Önce sesli cevapla, sonra dokun ve kontrol et.</span></button>`);
+}
+function testSec(){
+  const n=havuz().length,s=[10,20].filter(a=>a<n);
+  $('alan').innerHTML=`<div class="kutu"><p class="soru">Kaç soru çözelim?</p><div class="secim">${s.map(a=>`<button class="ana" data-test="${a}">${a} soru</button>`).join('')}<button class="${s.length?'ikinci':'ana'}" data-test="${n}">Hepsi (${n} soru)</button></div></div>`;
+}
+function testBasla(l){test={l,i:0,d:0,y:[]};soru()}
+function soru(){
+  const x=test.l[test.i];test.s=kar([x.c,...x.y]);test.c=null;ciz();
+}
+function ciz(){
+  const x=test.l[test.i],n=test.l.length,c=test.c;
+  $('alan').innerHTML=`<div class="durum"><span>Soru ${test.i+1} / ${n}</span><span>${test.d} doğru</span></div><div class="cubuk"><i style="width:${(test.i+(c!==null))/n*100}%"></i></div><div class="kutu"><small>${KONULAR[x.k]}</small><p class="soru">${e(x.s)}</p>${test.s.map((s,i)=>`<button class="sik ${c===null?'':s===x.c?'d':i===c?'y':''}" data-sik="${i}" ${c===null?'':'disabled'}>${e(s)}</button>`).join('')}${c===null?'':`<div class="sonra"><b>${test.s[c]===x.c?'Doğru.':'Yanlış. Doğru cevap yeşil olan.'}</b><p>${e(x.a)}</p><button class="ana" data-is="ileri">${test.i+1<n?'Sonraki soru':'Sonucu gör'}</button></div>`}</div>`;
+}
+function sonuc(){
+  const n=test.l.length,y=test.y;
+  $('alan').innerHTML=`<div class="kutu"><p class="buyuk">${test.d} / ${n}</p><p>${y.length?'Yanlış yaptıkların aşağıda. Önce oku, sonra yalnızca onları tekrar çöz.':'Hepsi doğru! Başka bir konuya geçebilirsin.'}</p>${y.map(x=>`<div class="yanlis"><p><b>${e(x.s)}</b></p><p>${e(x.c)}</p></div>`).join('')}<div class="secim">${y.length?'<button class="ana" data-is="yanlislar">Yanlışları tekrar çöz</button>':''}<button class="${y.length?'ikinci':'ana'}" data-is="yeni">Yeni test</button></div></div>`;
+}
+document.addEventListener('click',o=>{
+  const b=o.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.sekme){sekme=d.sekme;basla()}
+  else if(d.konu){konu=d.konu;basla()}
+  else if(d.test)testBasla(kar(havuz()).slice(0,+d.test));
+  else if(d.sik!==undefined){if(test.c!==null)return;test.c=+d.sik;const x=test.l[test.i];if(test.s[test.c]===x.c)test.d++;else test.y.push(x);ciz()}
+  else switch(d.is){
+    case'cevir':acik=!acik;kart();break;
+    case'bildim':bilinen[sira.shift().s]=1;sakla();acik=false;kart();break;
+    case'tekrar':sira.push(sira.shift());acik=false;kart();break;
+    case'sifirla':havuz().forEach(x=>delete bilinen[x.s]);sakla();basla();break;
+    case'teste':sekme='test';basla();break;
+    case'ileri':if(++test.i<test.l.length)soru();else sonuc();window.scrollTo(0,0);break;
+    case'yanlislar':testBasla(kar(test.y));break;
+    case'yeni':basla();break;
+  }
+});
+basla();
+}
+</script>
+</body>
+</html>
